@@ -30,7 +30,7 @@ GHL limitation: the Custom HTML element does not run `<script>` and strips `<sty
 |---|---|---|---|
 | 1 | Book a Strategy Call (featured) | `/strategy-call` → GHL calendar *TSL Consulting Call* ($350, 1 hr) | Built; reschedule up to 2 hrs before; focus question: leadership, organization or wealth development |
 | 2 | Business & Wealth Consulting | www.thescalableleader.net | Live. Subtitle "Consulting and coaching" |
-| 3 | Books & Journals | theleadersjournal.vercel.app | Live. Later: own subdomain with Regal book, journals and RVPT curriculum lanes |
+| 3 | Books & Journals | journals.thescalableleader.net | Live. Subtitle "Leadership journals & diaries". Journals only: RVPT stays off the linktree (JC, Sept 2026) |
 | 4 | Business Software | app.thescalableleader.net/intake | Live |
 | 5 | Real Estate Agent Course | JC's Legacy funnel (temporary) | Later: our own Legacy page ($197 one-time, Tool Kit bonus, 14-day money-back) |
 | 6 | KFTK Inc | link pending from JC | Held out of the GHL page until the link arrives |
@@ -72,3 +72,4 @@ JC's full answers: `blueprint/JC-answers-2026-11-06.txt`. Open `blueprint/TSL-Li
 - 2026-11-18 (glez): Fixed a white strip at the top of the live page (GHL section/row/column top padding). Added rules to both build scripts: page background navy, and no top/bottom padding on the wrappers around `#tsl-tree`. Head code rebuilt; needs re-pasting into Head tracking code.
 - 2026-11-18 (glez): **Live GHL change:** re-pasted the Head tracking code with the white-strip fix. Verified live on `/linktree` and `/strategy-call`.
 - 2026-11-18 (glez): GoDaddy DNS: removed the two stray Cloudflare NS records (35 → 33 records). Verified from outside: only GoDaddy's ns71/ns72 left; website, www, app, grow, journals, portal and email records all resolve; sites load.
+- 2026-12-03 (glez): Books & Journals card now says "Leadership journals & diaries" and opens journals.thescalableleader.net (was the .vercel.app address). RVPT left off on purpose: JC wants the RVPT book reached only by course buyers and webinar attendees, through a private page. Email icon is now a plain mailto link (the old Gmail compose link sent non-Gmail visitors to a Google sign-in). GHL: only the Linktree step's element needs re-pasting; head code unchanged.
