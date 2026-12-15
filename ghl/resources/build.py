@@ -154,13 +154,13 @@ def courses():
     html = section("The three programs") + '<div class="r-grid r-three r-programs">\n'
     html += card("Organization", "RVPT Leadership Coaching",
                  "Master your systems, build a high-functioning team, and scale with strategy.",
-                 RVPT_POINTS, order("rvpt"), "Enroll in RVPT", "$3,997")
+                 RVPT_POINTS, order("rvpt"), "Enroll in RVPT<br>Leadership Coaching", "$3,997")
     html += card("Personal", "Copyrighted Leadership Coaching",
                  "Align your mindset, strengthen your habits, and unlock your full leadership potential.",
-                 CL_POINTS, order("copyrighted"), "Enroll in Copyrighted", "$3,997")
+                 CL_POINTS, order("copyrighted"), "Enroll in Copyrighted<br>Leadership Coaching", "$3,997")
     html += card("Wealth", "Wealth Matrix Program",
                  "Learn how to create legacy, protect your assets, and build generational wealth.",
-                 WM_POINTS, order("wealth-matrix"), "Enroll in Wealth Matrix", "$4,997")
+                 WM_POINTS, order("wealth-matrix"), "Enroll in<br>Wealth Matrix", "$4,997")
     html += "</div>\n" + section("Take more than one")
     html += bundle("Two programs", "The Mini-Bundle",
                    "Start with organization and personal leadership. Wealth can come after.",

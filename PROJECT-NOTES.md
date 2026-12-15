@@ -58,6 +58,7 @@ JC's full answers: `blueprint/JC-answers-2026-11-06.txt`. Open `blueprint/TSL-Li
 
 ## Log
 
+- 2026-12-15 (glez): Program buttons on the Courses page now carry full names, two lines each. Preview only; not pasted into GHL yet.
 - 2026-12-15 (glez): Courses page redesigned so each program in a bundle sits under its own column, with even buttons. Preview only; not pasted into GHL yet.
 - 2026-12-15 (glez): Courses page regrouped: the three programs, then the two bundles, then real estate on its own. Preview only; not pasted into GHL yet.
 - 2026-12-15 (glez): Real estate card button on the Courses page now reads "Join Legacy Coaching". Not pasted into GHL yet.
