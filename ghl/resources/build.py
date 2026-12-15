@@ -38,6 +38,7 @@ html,body{background-color:#0A1420;overflow-x:hidden}
   background:radial-gradient(ellipse 80% 45% at 50% -8%,rgba(199,154,59,.22),transparent 70%),linear-gradient(180deg,var(--navy) 0%,var(--ink) 55%);-webkit-font-smoothing:antialiased}
 #tsl-res *{margin:0;padding:0;box-sizing:border-box;font-family:inherit;line-height:inherit;letter-spacing:normal;color:inherit;text-decoration:none}
 #tsl-res .r-wrap{max-width:920px;margin:0 auto}
+#tsl-res .r-wrap.r-wide{max-width:1100px}
 #tsl-res .r-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;padding-bottom:20px;border-bottom:1px solid var(--faint)}
 #tsl-res .r-nav a{font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
 #tsl-res .r-nav a:hover,#tsl-res .r-nav a[aria-current]{color:var(--gold-soft)}
@@ -49,6 +50,11 @@ html,body{background-color:#0A1420;overflow-x:hidden}
 #tsl-res .r-punch{display:block;font-size:clamp(40px,7vw,66px);font-style:italic;color:var(--gold-soft);line-height:1.1;margin-top:4px}
 #tsl-res .r-lede{max-width:520px;margin:20px auto 0;color:var(--muted)}
 #tsl-res .r-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px}
+#tsl-res .r-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+#tsl-res .r-span2{grid-column:span 2}
+#tsl-res .r-span3{grid-column:1/-1}
+#tsl-res .r-across ul{flex-direction:row;flex-wrap:wrap;gap:9px 30px}
+@media (max-width:980px){#tsl-res .r-three{grid-template-columns:minmax(0,1fr);max-width:560px;margin:0 auto}#tsl-res .r-three>.r-card{grid-column:auto}}
 #tsl-res .r-card{display:flex;flex-direction:column;padding:30px 28px;border-radius:18px;border:1px solid var(--faint);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02))}
 #tsl-res .r-card.r-lead{border-color:var(--hair)}
 #tsl-res .r-kicker{font-size:10.5px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
@@ -61,8 +67,11 @@ html,body{background-color:#0A1420;overflow-x:hidden}
 #tsl-res .r-price{font-family:"Cormorant Garamond",serif;font-size:34px;color:var(--ivory);font-variant-numeric:lining-nums;margin-bottom:12px}
 #tsl-res .r-btn{display:block;text-align:center;padding:15px 22px;border-radius:12px;background:linear-gradient(135deg,var(--gold-soft),var(--gold) 55%,var(--gold-deep));color:var(--navy);font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;transition:transform .25s,box-shadow .25s}
 #tsl-res .r-btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(199,154,59,.3);color:var(--navy)}
+#tsl-res .r-btn.r-ghost{background:none;border:1px solid var(--hair);color:var(--gold-soft)}
+#tsl-res .r-btn.r-ghost:hover{color:var(--gold-soft);border-color:var(--gold);box-shadow:none}
 #tsl-res .r-btn:focus-visible,#tsl-res a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
 #tsl-res .r-title{display:flex;align-items:center;gap:14px;margin:56px 0 22px}
+#tsl-res main>.r-title:first-child{margin-top:0}
 #tsl-res .r-title span{flex:1;height:1px;background:var(--hair)}
 #tsl-res .r-title h3{font-size:10.5px;font-weight:500;letter-spacing:.36em;text-transform:uppercase;color:var(--gold)}
 #tsl-res .r-signup{margin-top:56px;text-align:center}
@@ -74,13 +83,13 @@ html,body{background-color:#0A1420;overflow-x:hidden}
 """
 
 
-def card(kicker, title, text, points, url, button, price="", lead=False):
+def card(kicker, title, text, points, url, button, price="", lead=False, cls="", ghost=False):
     items = "".join(f"<li>{p}</li>" for p in points)
     tag = f'<p class="r-price">{price}</p>' if price and SHOW_PRICES else ""
-    return (f'<article class="r-card{" r-lead" if lead else ""}">\n'
+    return (f'<article class="r-card{" r-lead" if lead else ""}{" " + cls if cls else ""}">\n'
             f'  <p class="r-kicker">{kicker}</p>\n  <h2>{title}</h2>\n  <p>{text}</p>\n'
             f'  <ul>{items}</ul>\n'
-            f'  <div class="r-foot-row">{tag}<a class="r-btn" href="{url}">{button}</a></div>\n'
+            f'  <div class="r-foot-row">{tag}<a class="r-btn{" r-ghost" if ghost else ""}" href="{url}">{button}</a></div>\n'
             f'</article>\n')
 
 
@@ -109,7 +118,7 @@ WM_POINTS = ["Entity structure review and guidance", "Cashflow forecasting tools
 
 
 def courses():
-    html = '<div class="r-grid">\n'
+    html = section("The three programs") + '<div class="r-grid r-three">\n'
     html += card("Organization", "RVPT Leadership Coaching",
                  "Master your systems, build a high-functioning team, and scale with strategy.",
                  RVPT_POINTS, order("rvpt"), "Enroll in RVPT", "$3,997")
@@ -119,20 +128,23 @@ def courses():
     html += card("Wealth", "Wealth Matrix Program",
                  "Learn how to create legacy, protect your assets, and build generational wealth.",
                  WM_POINTS, order("wealth-matrix"), "Enroll in Wealth Matrix", "$4,997")
+    html += "</div>\n" + section("Take more than one") + '<div class="r-grid r-three">\n'
+    html += card("Two programs", "The Mini-Bundle",
+                 "Start with organization and personal leadership. Wealth can come after.",
+                 ["RVPT Leadership Coaching", "Copyrighted Leadership Coaching"],
+                 order("core-bundle"), "Get the Mini-Bundle", "$4,997",
+                 cls="r-span2 r-across")
+    html += card("All three", "The Complete Package",
+                 "All three frameworks and all three sets of coaching. One roadmap.",
+                 ["RVPT Leadership Coaching", "Copyrighted Leadership Coaching", "Wealth Matrix Coaching"],
+                 order("complete-package"), "Get the Complete Package", "$9,997", lead=True, cls="r-span3 r-across")
+    html += "</div>\n" + section("For real estate professionals") + '<div class="r-grid">\n'
     html += card("Real estate", "Legacy Real Estate Coaching",
                  "Scale your real estate practice into a business.",
                  ["Clarity and direction", "Time management", "Business automation",
                   "CRM proficiency", "Marketing content"],
-                 REAL_ESTATE + UTM + "real-estate-course", "Join Legacy Coaching")
-    html += "</div>\n" + section("Take more than one") + '<div class="r-grid">\n'
-    html += card("Two programs", "The Mini-Bundle",
-                 "Start with organization and personal leadership. Wealth can come after.",
-                 ["RVPT Leadership Coaching", "Copyrighted Leadership Coaching"],
-                 order("core-bundle"), "Get the Mini-Bundle", "$4,997")
-    html += card("All three", "The Complete Package",
-                 "All three frameworks and all three sets of coaching. One roadmap.",
-                 ["RVPT Leadership Coaching", "Copyrighted Leadership Coaching", "Wealth Matrix Coaching"],
-                 order("complete-package"), "Get the Complete Package", "$9,997", lead=True)
+                 REAL_ESTATE + UTM + "real-estate-course", "Join Legacy Coaching",
+                 cls="r-across", ghost=True)
     return html + "</div>\n"
 
 
@@ -150,7 +162,7 @@ def wealth_matrix():
 
 PAGES = {
     "courses": dict(setup="Lead well. Build what lasts.", punch="Choose your program.",
-                    lede="Coaching programs from The Scalable Leader, by J.C. Banks.", body=courses),
+                    lede="Coaching programs from The Scalable Leader, by J.C. Banks.", body=courses, wide=True),
     "wealth-matrix": dict(setup="Earning it is one skill.", punch="Keeping it is another.",
                           lede="Learn how to create legacy, protect your assets, and build generational wealth.",
                           body=wealth_matrix),
@@ -167,7 +179,7 @@ def element(slug, page, preview):
         current = ' aria-current="page"' if key == slug else ""
         links += f'<a href="{url}"{current}>{label}</a>'
     return f"""<div id="tsl-res">
-<div class="r-wrap">
+<div class="r-wrap{" r-wide" if page.get("wide") else ""}">
 <nav class="r-nav">{links}</nav>
 <header class="r-hero">
   <div class="r-logo"><img src="{LOGO}" alt="The Scalable Leader"></div>

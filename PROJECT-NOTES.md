@@ -58,6 +58,7 @@ JC's full answers: `blueprint/JC-answers-2026-11-06.txt`. Open `blueprint/TSL-Li
 
 ## Log
 
+- 2026-12-15 (glez): Courses page regrouped: the three programs, then the two bundles, then real estate on its own. Preview only; not pasted into GHL yet.
 - 2026-12-15 (glez): Real estate card button on the Courses page now reads "Join Legacy Coaching". Not pasted into GHL yet.
 - 2026-12-12 (glez): Clarified the JC handoff: do not create two public review pages. The broad Ecosystem Evaluation is the only published review; `TSL-Circle-and-Software-Proposal.html` is interactive but local-only. Consolidate its relevant Circle/Software details into the comprehensive review or a linked chapter and share one JC review link. Prepared the local Claude Code start file at `Project - TSL/TSL Ecosystem Plan for JC/CLAUDE-CODE-HANDOFF.md`. No live GHL or DNS change.
 - 2026-11-17: GHL direction set. GHL files rebuilt from the approved version and pixel-checked (≤0.5/255 difference on Strategy Call). All 11 destinations returned 200. Repo history replaced on GitHub with the clean version, so every device starts from the same copy.
