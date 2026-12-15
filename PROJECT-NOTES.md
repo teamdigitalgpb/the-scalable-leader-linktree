@@ -14,11 +14,11 @@ JC's link-in-bio page for The Scalable Leader. Each tab sends visitors to one cl
 
 | Piece | Where |
 |---|---|
-| Live page | GHL funnel **LINKTREE - TSL** (one step, "LInktree"), `grow.thescalableleader.net/linktree` |
+| Live page | GHL funnel **LINKTREE - TSL** (steps "LInktree" and "Strategy Call"), `linktree.thescalableleader.net` (moved from `grow.thescalableleader.net/linktree` on 2026-12-16; old addresses redirect) |
 | Strategy Call page | Same funnel, step `/strategy-call` (live 2026-11-18) |
 | Source of truth | This repo. Edit `index.html`, `strategy-call.html`, `css/style.css`, then rebuild the GHL files |
 | GHL paste files | `ghl/`: how to paste them is in `ghl/SETUP.md`; rebuild with `python3 ghl/build_ghl.py . ghl` |
-| Final address | `links.thescalableleader.net` (JC approved; waiting on GoDaddy access) |
+| Final address | `linktree.thescalableleader.net` (live 2026-12-16). The earlier `links.` name was never created; tell JC about the change |
 
 **Decision 2026-11-17: the linktree is GHL-based.** The earlier plan to host it on JC's Vercel (`HOW-TO-USE.md`, `api/`, `request-access.html`) is no longer the plan. Those files stay for reference only.
 
@@ -58,6 +58,7 @@ JC's full answers: `blueprint/JC-answers-2026-11-06.txt`. Open `blueprint/TSL-Li
 
 ## Log
 
+- 2026-12-16 (glez): The hub moved to **linktree.thescalableleader.net** (funnel LINKTREE - TSL, domain switched in its Settings, default page = the hub step). The old addresses grow/linktree, /links-6822, /links-page and /strategy-call now 301 to it (GHL URL Redirects, Specific Path, query tags kept). Tested live. `grow` front page, pre-coaching, rvpt, resources and journals unchanged. The `links.` name noted below was never created. Rebuilt the resources pages so "All links" points to the new address (re-paste needed).
 - 2026-12-15 (glez): Card 5 retitled "Courses & Programs" ("Leadership, wealth and real estate") and pointed at resources.thescalableleader.net/courses (`utm_campaign=courses`). Source and GHL paste files rebuilt. NOT pasted into the live GHL linktree yet: wait until the Courses page is published and styled. Real estate stays reachable from the bottom of the Courses page.
 - 2026-12-15 (glez): Made the Legacy Coaching button on the Courses page bolder. Preview only; not pasted into GHL yet.
 - 2026-12-15 (glez): Program buttons on the Courses page now carry full names, two lines each. Preview only; not pasted into GHL yet.

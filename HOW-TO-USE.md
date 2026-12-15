@@ -145,7 +145,7 @@ GoDaddy's two-step login code goes to JC's phone. We work through GoDaddy **Dele
 |---|---|---|
 | `links.thescalableleader.net` | **The linktree**, on JC's Vercel | Yes. This is the one to share |
 | `grow.thescalableleader.net/` | 5 Shifts ebook funnel (GHL) | Yes |
-| `grow.thescalableleader.net/linktree` | Old GHL copy of the linktree | Redirect to `links.` (bio links already use it) |
+| `linktree.thescalableleader.net` | **The linktree**, now in GHL (funnel LINKTREE - TSL). `grow…/linktree`, `/links-6822`, `/links-page` and `/strategy-call` redirect to it (2026-12-16) | Yes. This is the one to share |
 | `grow.thescalableleader.net/links-page` | Same GHL copy, funnel-level path | Retire with the GHL funnel |
 | `grow.thescalableleader.net/links-6822` | Same GHL copy again: a duplicate step GHL auto-numbered | Delete the duplicate step |
 | `www.thescalableleader.net` | Main website (Vercel) | Yes |

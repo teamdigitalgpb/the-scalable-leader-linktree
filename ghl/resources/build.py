@@ -16,7 +16,7 @@ SHOW_PRICES = False
 LOGO = "https://the-scalable-leader-linktree.vercel.app/assets/logo.png"
 GROW = "https://grow.thescalableleader.net"
 UTM = "?utm_source=resources&utm_campaign="
-HOME = "https://grow.thescalableleader.net/linktree"
+HOME = "https://linktree.thescalableleader.net"
 JOURNALS = "https://journals.thescalableleader.net/" + UTM + "nav"
 PORTAL = "https://portal.thescalableleader.net"
 REAL_ESTATE = "https://sites.leadconnectorhq.com/preview/zDHvksHY8ljitDR7mtf5"
