@@ -123,7 +123,7 @@ def courses():
                  "Scale your real estate practice into a business.",
                  ["Clarity and direction", "Time management", "Business automation",
                   "CRM proficiency", "Marketing content"],
-                 REAL_ESTATE + UTM + "real-estate-course", "See the course")
+                 REAL_ESTATE + UTM + "real-estate-course", "Join Legacy Coaching")
     html += "</div>\n" + section("Take more than one") + '<div class="r-grid">\n'
     html += card("Two programs", "The Mini-Bundle",
                  "Start with organization and personal leadership. Wealth can come after.",
