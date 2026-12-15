@@ -32,7 +32,7 @@ GHL limitation: the Custom HTML element does not run `<script>` and strips `<sty
 | 2 | Business & Wealth Consulting | www.thescalableleader.net | Live. Subtitle "Consulting and coaching" |
 | 3 | Books & Journals | journals.thescalableleader.net | Live. Subtitle "Leadership journals & diaries". Journals only: RVPT stays off the linktree (JC, Sept 2026) |
 | 4 | Business Software | app.thescalableleader.net/intake | Live |
-| 5 | Real Estate Agent Course | JC's Legacy funnel (temporary) | Later: our own Legacy page ($197 one-time, Tool Kit bonus, 14-day money-back) |
+| 5 | Courses & Programs (was Real Estate Agent Course) | resources.thescalableleader.net/courses | Later: our own Legacy page ($197 one-time, Tool Kit bonus, 14-day money-back) |
 | 6 | KFTK Inc | link pending from JC | Held out of the GHL page until the link arrives |
 | 7 | Contact Us | grow.thescalableleader.net/contactpage | Live |
 
@@ -58,6 +58,7 @@ JC's full answers: `blueprint/JC-answers-2026-11-06.txt`. Open `blueprint/TSL-Li
 
 ## Log
 
+- 2026-12-15 (glez): Card 5 retitled "Courses & Programs" ("Leadership, wealth and real estate") and pointed at resources.thescalableleader.net/courses (`utm_campaign=courses`). Source and GHL paste files rebuilt. NOT pasted into the live GHL linktree yet: wait until the Courses page is published and styled. Real estate stays reachable from the bottom of the Courses page.
 - 2026-12-15 (glez): Made the Legacy Coaching button on the Courses page bolder. Preview only; not pasted into GHL yet.
 - 2026-12-15 (glez): Program buttons on the Courses page now carry full names, two lines each. Preview only; not pasted into GHL yet.
 - 2026-12-15 (glez): Courses page redesigned so each program in a bundle sits under its own column, with even buttons. Preview only; not pasted into GHL yet.
