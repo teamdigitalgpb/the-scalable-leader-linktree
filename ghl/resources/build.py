@@ -51,10 +51,8 @@ html,body{background-color:#0A1420;overflow-x:hidden}
 #tsl-res .r-lede{max-width:520px;margin:20px auto 0;color:var(--muted)}
 #tsl-res .r-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px}
 #tsl-res .r-three{grid-template-columns:repeat(3,minmax(0,1fr))}
-#tsl-res .r-span2{grid-column:span 2}
-#tsl-res .r-span3{grid-column:1/-1}
 #tsl-res .r-across ul{flex-direction:row;flex-wrap:wrap;gap:9px 30px}
-@media (max-width:980px){#tsl-res .r-three{grid-template-columns:minmax(0,1fr);max-width:560px;margin:0 auto}#tsl-res .r-three>.r-card{grid-column:auto}}
+@media (max-width:980px){#tsl-res .r-three{grid-template-columns:minmax(0,1fr);max-width:560px;margin:0 auto}}
 #tsl-res .r-card{display:flex;flex-direction:column;padding:30px 28px;border-radius:18px;border:1px solid var(--faint);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02))}
 #tsl-res .r-card.r-lead{border-color:var(--hair)}
 #tsl-res .r-kicker{font-size:10.5px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
@@ -79,6 +77,26 @@ html,body{background-color:#0A1420;overflow-x:hidden}
 #tsl-res .r-slot{max-width:520px;margin:18px auto 0;padding:36px 20px;border:1px dashed var(--hair);border-radius:14px;color:var(--muted);font-size:14px}
 #tsl-res .r-alt{text-align:center;margin-top:30px;font-size:14px;color:var(--muted)}
 #tsl-res .r-alt a{color:var(--gold-soft);text-decoration:underline;text-underline-offset:3px}
+/* programs: kicker, title, text, list and button line up across the three cards */
+#tsl-res .r-programs{grid-template-rows:auto auto auto 1fr auto;row-gap:0}
+#tsl-res .r-programs>.r-card{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;padding:30px 22px 24px;text-align:left}
+#tsl-res .r-programs .r-foot-row{align-self:end}
+#tsl-res .r-programs .r-btn{padding:15px 8px;font-size:11.5px;letter-spacing:.13em}
+/* bundles: each program sits under its own column */
+#tsl-res .r-bundle{text-align:center;padding:30px 0 26px;margin-bottom:16px;border-radius:18px;border:1px solid var(--faint);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02))}
+#tsl-res .r-bundle.r-lead{border-color:var(--gold);background:linear-gradient(180deg,rgba(199,154,59,.12),rgba(199,154,59,.02));box-shadow:0 24px 60px rgba(0,0,0,.35)}
+#tsl-res .r-bundle>p:not(.r-kicker){margin:8px auto 0;padding:0 24px;color:var(--muted);font-size:15px}
+#tsl-res .r-cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:16px;margin:24px -1px 24px}
+#tsl-res .r-cell{margin:0 22px;padding:15px 10px;border-radius:12px;border:1px solid var(--hair);background:rgba(199,154,59,.08)}
+#tsl-res .r-cell b{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:20px;line-height:1.2;color:var(--ivory)}
+#tsl-res .r-cell small{display:block;margin-top:6px;font-size:10px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-soft)}
+#tsl-res .r-cell.r-off{background:none;border:1px dashed var(--faint)}
+#tsl-res .r-cell.r-off b,#tsl-res .r-cell.r-off small{color:var(--muted);opacity:.6}
+#tsl-res .r-bundle .r-btn,#tsl-res .r-center .r-btn{width:calc(100% - 44px);max-width:380px;margin:0 auto}
+#tsl-res .r-center{text-align:center}
+#tsl-res .r-center ul{justify-content:center}
+@media (max-width:980px){#tsl-res .r-programs{grid-template-rows:none;row-gap:16px}#tsl-res .r-programs>.r-card{display:flex;grid-row:auto}#tsl-res .r-bundle{max-width:560px;margin-left:auto;margin-right:auto}#tsl-res .r-cells{grid-template-columns:minmax(0,1fr);row-gap:8px}#tsl-res .r-programs .r-foot-row{align-self:stretch;margin-top:auto}}
+@media (max-width:620px){#tsl-res .r-center ul{flex-direction:column;width:fit-content;margin-left:auto;margin-right:auto;text-align:left}}
 #tsl-res .r-fine{margin-top:48px;padding-top:22px;border-top:1px solid var(--faint);text-align:center;font-size:12px;color:var(--muted)}
 """
 
@@ -90,6 +108,21 @@ def card(kicker, title, text, points, url, button, price="", lead=False, cls="",
             f'  <p class="r-kicker">{kicker}</p>\n  <h2>{title}</h2>\n  <p>{text}</p>\n'
             f'  <ul>{items}</ul>\n'
             f'  <div class="r-foot-row">{tag}<a class="r-btn{" r-ghost" if ghost else ""}" href="{url}">{button}</a></div>\n'
+            f'</article>\n')
+
+
+PROGRAMS = ["RVPT", "Copyrighted", "Wealth Matrix"]
+
+
+def bundle(kicker, title, text, included, url, button, price="", lead=False):
+    cells = "".join(
+        f'<div class="r-cell"><b>{p}</b><small>Included</small></div>' if p in included else
+        f'<div class="r-cell r-off"><b>{p}</b><small>Not included</small></div>' for p in PROGRAMS)
+    tag = f'<p class="r-price">{price}</p>' if price and SHOW_PRICES else ""
+    return (f'<article class="r-bundle{" r-lead" if lead else ""}">\n'
+            f'  <p class="r-kicker">{kicker}</p>\n  <h2>{title}</h2>\n  <p>{text}</p>\n'
+            f'  <div class="r-cells">{cells}</div>\n'
+            f'  {tag}<a class="r-btn" href="{url}">{button}</a>\n'
             f'</article>\n')
 
 
@@ -118,7 +151,7 @@ WM_POINTS = ["Entity structure review and guidance", "Cashflow forecasting tools
 
 
 def courses():
-    html = section("The three programs") + '<div class="r-grid r-three">\n'
+    html = section("The three programs") + '<div class="r-grid r-three r-programs">\n'
     html += card("Organization", "RVPT Leadership Coaching",
                  "Master your systems, build a high-functioning team, and scale with strategy.",
                  RVPT_POINTS, order("rvpt"), "Enroll in RVPT", "$3,997")
@@ -128,23 +161,20 @@ def courses():
     html += card("Wealth", "Wealth Matrix Program",
                  "Learn how to create legacy, protect your assets, and build generational wealth.",
                  WM_POINTS, order("wealth-matrix"), "Enroll in Wealth Matrix", "$4,997")
-    html += "</div>\n" + section("Take more than one") + '<div class="r-grid r-three">\n'
-    html += card("Two programs", "The Mini-Bundle",
-                 "Start with organization and personal leadership. Wealth can come after.",
-                 ["RVPT Leadership Coaching", "Copyrighted Leadership Coaching"],
-                 order("core-bundle"), "Get the Mini-Bundle", "$4,997",
-                 cls="r-span2 r-across")
-    html += card("All three", "The Complete Package",
-                 "All three frameworks and all three sets of coaching. One roadmap.",
-                 ["RVPT Leadership Coaching", "Copyrighted Leadership Coaching", "Wealth Matrix Coaching"],
-                 order("complete-package"), "Get the Complete Package", "$9,997", lead=True, cls="r-span3 r-across")
-    html += "</div>\n" + section("For real estate professionals") + '<div class="r-grid">\n'
+    html += "</div>\n" + section("Take more than one")
+    html += bundle("Two programs", "The Mini-Bundle",
+                   "Start with organization and personal leadership. Wealth can come after.",
+                   PROGRAMS[:2], order("core-bundle"), "Get the Mini-Bundle", "$4,997")
+    html += bundle("All three", "The Complete Package",
+                   "All three frameworks and all three sets of coaching. One roadmap.",
+                   PROGRAMS, order("complete-package"), "Get the Complete Package", "$9,997", lead=True)
+    html += section("For real estate professionals") + '<div class="r-grid">\n'
     html += card("Real estate", "Legacy Real Estate Coaching",
                  "Scale your real estate practice into a business.",
                  ["Clarity and direction", "Time management", "Business automation",
                   "CRM proficiency", "Marketing content"],
                  REAL_ESTATE + UTM + "real-estate-course", "Join Legacy Coaching",
-                 cls="r-across", ghost=True)
+                 cls="r-across r-center", ghost=True)
     return html + "</div>\n"
 
 
