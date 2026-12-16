@@ -519,6 +519,12 @@ const TABS = [
     "type": "confirm",
     "q": "Reminders before every call",
     "proposed": "A text the day before and a second reminder 2 hours before the call"
+   },
+   {
+    "id": "con_back",
+    "type": "confirm",
+    "q": "A “Main Menu” button on thescalableleader.net (the main website)",
+    "proposed": "Add the one-line Main Menu button (see The plan, under the questions) to thescalableleader.net (the main website), with the label “website”. Visitors can then return to the linktree from any page."
    }
   ],
   "outcome": "A visitor who wants coaching understands how JC works, then lands on JC's calendar in two taps.",
@@ -597,6 +603,12 @@ const TABS = [
     "type": "confirm",
     "q": "How the journals site is organized",
     "proposed": "Three clear lanes: the Regal book, the journals, and the RVPT curriculum. Each lane gets one banner and one button."
+   },
+   {
+    "id": "bk_back",
+    "type": "confirm",
+    "q": "A “Main Menu” button on journals.thescalableleader.net",
+    "proposed": "Add the one-line Main Menu button (see The plan, under the questions) to journals.thescalableleader.net, with the label “journals”. Visitors can then return to the linktree from any page."
    }
   ],
   "outcome": "A reader finds the right book or journal in seconds and buys it.",
@@ -674,6 +686,12 @@ const TABS = [
      "Within 24 hours",
      "Within 48 hours"
     ]
+   },
+   {
+    "id": "sw_back",
+    "type": "confirm",
+    "q": "A “Main Menu” button on app.thescalableleader.net (the software request page)",
+    "proposed": "Add the one-line Main Menu button (see The plan, under the questions) to app.thescalableleader.net (the software request page), with the label “software”. Visitors can then return to the linktree from any page."
    }
   ],
   "outcome": "A qualified family-business owner asks for access and arrives in GHL as a tagged contact.",
@@ -995,6 +1013,12 @@ const TABS = [
     "type": "text",
     "q": "Is support@thescalableleader.net the right email?",
     "help": "If not, write the correct one."
+   },
+   {
+    "id": "ct_back",
+    "type": "confirm",
+    "q": "A “Main Menu” button on the contact page",
+    "proposed": "We add the button to the contact page in GHL, with the label “contact”. The KFTK card shares this page until it has its own."
    }
   ],
   "outcome": "Anyone who just wants to talk reaches JC's team without booking anything.",
@@ -1054,6 +1078,15 @@ const SIDE = [
      "live",
      "Working on the Courses and Wealth Matrix pages."
     ]
+   },
+   {
+    "where": "Other sites",
+    "title": "The same button, added once per site",
+    "text": "The main website, the journals site, the software app and the contact page.",
+    "flag": [
+     "todo",
+     "Waiting on JC's go-ahead for his sites. See each card."
+    ]
    }
   ],
   "outcome": "One address that turns a visitor into a booked call, an enrolled client, a reader or a lead, with no dead ends.",
@@ -1088,8 +1121,26 @@ const SIDE = [
     "type": "textarea",
     "q": "What would make the first 90 days a success?",
     "help": "For example: how many booked calls a month, how many enrollments, or how many new contacts."
+   },
+   {
+    "id": "ov_back",
+    "type": "confirm",
+    "q": "Every card opens with a way back",
+    "proposed": "Every page a card opens shows a “Main Menu” button that returns the visitor to the linktree. Pages we build have it built in. Other sites get one small button, added once."
    }
-  ]
+  ],
+  "info": {
+   "title": "The Main Menu button: one snippet for every site",
+   "btn": "Copy snippet",
+   "lede": "A small floating button at the top left of a page. It needs no script, no stylesheet and no setup.",
+   "items": [
+    "<b>Where it goes.</b> Paste it right after the opening body tag of the site, or into a GHL Custom HTML element or Head tracking code.",
+    "<b>One edit.</b> In the address, change the word SITE to the site's name: website, journals, software or contact. GHL then shows which site sent the visitor back.",
+    "<b>What it does.</b> It returns the visitor to linktree.thescalableleader.net.",
+    "<b>Already done.</b> The Strategy Call, Courses and Wealth Matrix pages have it built in."
+   ],
+   "prompt": "<a href=\"https://linktree.thescalableleader.net/?utm_source=main-menu&amp;utm_campaign=SITE\" aria-label=\"Back to Main Menu\" style=\"position:fixed;top:14px;left:14px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid rgba(199,154,59,.55);background:rgba(10,20,32,.86);color:#E4C97F;font:600 11px/1 Inter,system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.35)\">&larr; Main Menu</a>"
+  }
  },
  {
   "id": "general",
@@ -1680,7 +1731,7 @@ function infoHTML(t){
   if (t.info) {
     return `<div class="info"><h3>${esc(t.info.title)}</h3><p class="info-lede">${esc(t.info.lede)}</p>
       <ol>${t.info.items.map(i => `<li>${i}</li>`).join("")}</ol>
-      <div class="prompt"><pre id="prompt-text">${esc(t.info.prompt)}</pre><button class="btn" data-copy="prompt-text">Copy prompt</button></div></div>`;
+      <div class="prompt"><pre id="prompt-text">${esc(t.info.prompt)}</pre><button class="btn" data-copy="prompt-text" data-label="${esc(t.info.btn || "Copy prompt")}">${esc(t.info.btn || "Copy prompt")}</button></div></div>`;
   }
   if (t.diy) {
     return `<div class="info"><h3>Build your KFTK, Inc. page yourself</h3>
@@ -1742,7 +1793,7 @@ panel.addEventListener("click", async e => {
   if (cp) {
     try { await navigator.clipboard.writeText(document.getElementById(cp.dataset.copy).textContent); cp.textContent = "Copied ✓"; }
     catch (err) { cp.textContent = "Select the text and copy it"; }
-    setTimeout(() => { cp.textContent = "Copy prompt"; }, 2500);
+    setTimeout(() => { cp.textContent = cp.dataset.label || "Copy prompt"; }, 2500);
     return;
   }
   const opt = e.target.closest(".opt");

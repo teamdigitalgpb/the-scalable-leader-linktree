@@ -72,6 +72,8 @@ flowchart TD
 
 Wealth Matrix has its own page (`/wealth-matrix` on the resources address), reached from the Courses page rather than from its own card.
 
+**Way back from every card.** Pages we build (Strategy Call, Courses, Wealth Matrix) have a "Back to Main Menu" button built in. Other sites get one floating button, `ghl/main-menu-button.html`: pure HTML with inline style, one edit (the site label). The main website, the journals site and the software app need JC's go-ahead; the contact page (also used by KFTK for now) is added in GHL.
+
 ## 4. Legacy Real Estate Coaching (a section of Courses & Programs)
 
 **What we know**
