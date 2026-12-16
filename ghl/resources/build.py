@@ -201,7 +201,7 @@ PAGES = {
 
 def element(slug, page, preview):
     nav = [("Courses", "/courses", "courses"), ("Wealth Matrix", "/wealth-matrix", "wealth-matrix"),
-           ("Journals", JOURNALS, ""), ("All links", HOME + UTM + "nav", "")]
+           ("Journals", JOURNALS, ""), ("Main Menu", HOME + UTM + "nav", "")]
     links = ""
     for label, url, key in nav:
         if preview and key:
