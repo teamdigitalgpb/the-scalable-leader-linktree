@@ -104,6 +104,14 @@ body{
 .panel-head h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:34px;color:var(--ivory);line-height:1.1}
 .status{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line);border-radius:99px;padding:7px 12px;white-space:nowrap}
 .purpose{color:var(--muted);line-height:1.7;margin-bottom:26px;max-width:640px}
+.brief{display:grid;gap:12px;margin:0 0 28px;max-width:680px}
+.brief-box{border:1px solid var(--faint);border-radius:16px;padding:16px 18px;background:rgba(255,255,255,.03)}
+.brief-box small{display:block;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.brief-box p{line-height:1.65;color:var(--text);font-size:14.5px}
+.brief-box ul{list-style:none;display:grid;gap:7px}
+.brief-box li{position:relative;padding-left:18px;line-height:1.55;font-size:14.5px;color:var(--text)}
+.brief-box li::before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;transform:rotate(45deg);background:var(--gold)}
+.brief-box.suggest{border-color:var(--hair);background:linear-gradient(180deg,rgba(199,154,59,.09),rgba(199,154,59,.03))}
 .sec-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
 .sec-title h3{font-size:11px;font-weight:600;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
 .link-btn{font:inherit;font-size:12px;color:var(--gold-soft);background:none;border:0;cursor:pointer;letter-spacing:.06em;text-decoration:underline;text-underline-offset:3px}
@@ -198,7 +206,7 @@ body{
       <p class="eyebrow">The Scalable Leader · Linktree</p>
       <h1>Linktree <em>Blueprint</em></h1>
       <p class="intro">
-        JC, this is a working model of your linktree. <b>Tap any tab on the phone</b> to see what a visitor goes through when they tap it. Then answer the questions beside it. Where we've already filled something in, just tap <b>Approve</b> or <b>Change it</b>.
+        JC, this is a working model of your linktree. <b>Start with <b>The plan</b> under the phone, then <b>tap any card on the phone</b></b> to see what a visitor goes through when they tap it. Then answer the questions beside it. Where we've already filled something in, just tap <b>Approve</b> or <b>Change it</b>.
         JC's answers from 6 November 2026 are filled in. Private details are left out of this copy. Changes you type save on this computer only; press <b>Download answers</b> and send the file to glez.
       </p>
     </div>
@@ -239,6 +247,7 @@ body{
       </div>
       <p class="hint">Tap a tab to run its simulation</p>
       <div class="side-btns">
+        <button class="p-general" data-side="overview">The plan: outcomes and expectations</button>
         <button class="p-general" data-side="general">General questions</button>
         <p class="side-label">LANDING PAGE BLUEPRINTS</p>
         <button class="p-general" data-side="legacy_page">Legacy Course page</button>
@@ -279,214 +288,1118 @@ Actions, in order:
 4. Send an SMS reminder: the appointment time tomorrow, and the reschedule link if they need a different time.`;
 
 const TABS = [
-  {
-    id:"strategy", name:"Book a Strategy Call", title:"BOOK A STRATEGY CALL", sub:"A private one-hour session with JC", icon:"calendar", featured:true, status:"built",
-    purpose:"The main tab, in gold at the top. It opens a page about your private one-hour strategy session and its $350 fee, so only serious prospects book. The booking uses your existing GHL calendar, “TSL Consulting Call”, the same one on your website.",
-    steps:[
-      {where:"Linktree", title:"Visitor taps “Book a Strategy Call”", text:"The gold “Start here” card at the top."},
-      {where:"Strategy Call page", title:"They read about the session", text:"“Serious growth deserves focused time. Reserve your private strategy session.” Who it's for, how it works, and the $350 fee for one hour.", flag:["built","Page is built. Approve the details below."]},
-      {where:"Strategy Call page", title:"Serious prospects tap “Reserve your session”", text:"Anyone not quite ready is offered the free application on your website instead."},
-      {where:"GHL · TSL Consulting Call", title:"They pick a time and pay $350", text:"Payment is taken at booking.", flag:["live","Working. Same calendar as thescalableleader.net/book-consulting.html."]},
-      {where:"GHL workflow", title:"Confirmation now, text reminder the day before", text:"They're tagged in GHL as a strategy call booking.", flag:["todo","To be set up in GHL. See “How it's set up in GHL” below."]},
-      {where:"Call", title:"One hour with you", text:""}
-    ],
-    qs:[
-      {id:"sc_price", type:"confirm", q:"Price and length", proposed:"$350 for a one-hour session"},
-      {id:"sc_cal", type:"confirm", q:"Booking calendar", proposed:"Use your existing GHL calendar “TSL Consulting Call”, the same one on your website's booking page"},
-      {id:"sc_policy", type:"confirm", q:"If someone can't make it", proposed:"They can reschedule"},
-      {id:"cal_who", type:"confirm", q:"Who takes the calls", proposed:"JC takes every strategy call"},
-      {id:"cal_after", type:"confirm", q:"After someone books", proposed:"A confirmation email right after booking, and a text reminder the day before"},
-      {id:"sc_copy", type:"cards", q:"Which headline do you prefer for the Strategy Call page?", options:[
-        {v:"Serious growth deserves focused time. / Reserve your private strategy session.", d:"Warm and premium. Signals the fee without saying “paid”.", rec:true},
-        {v:"Your business deserves an hour of real focus. / Reserve your private session with JC.", d:"More personal, puts your name in the headline."},
-        {v:"Clarity is worth investing in. / Reserve your private strategy session.", d:"Shorter. Frames the fee as an investment."}
-      ], other:true, otherLabel:"Or write your own"},
-      {id:"sc_prep", type:"textarea", q:"What should people answer when they book?", help:"For example: business type, yearly revenue, biggest challenge right now."}
-    ],
-    info:{
-      title:"How it's set up in GHL",
-      lede:"Most of this already exists. Only the follow-up workflow is new.",
-      items:[
-        "<b>Calendar: “TSL Consulting Call”.</b> Already live: 1 hour, $350 taken at booking. Confirm rescheduling is switched on and you're the host.",
-        "<b>Workflow: “TSL Strategy Call – Booked”.</b> Starts when someone books that calendar. Tags them, sends the confirmation email, waits until the day before, then sends a text reminder.",
-        "<b>Texting.</b> The reminder needs the sub-account's texting number to be registered (A2P), and the booking form must ask for a phone number.",
-        "<b>Build it with GHL's AI.</b> Paste the prompt below into GHL's AI workflow builder, then review each step before publishing."
-      ],
-      prompt:STRATEGY_PROMPT
-    }
-  },
-  {
-    id:"consulting", name:"Business & Wealth Consulting", title:"BUSINESS & WEALTH CONSULTING", sub:"Coaching and consulting", icon:"chart", status:"live",
-    purpose:"Sends visitors to your main website, the right home for your coaching and consulting. Second tab, right under Book a Strategy Call.",
-    steps:[
-      {where:"Linktree", title:"Visitor taps “Business & Wealth Consulting”", text:"Second tab, under the gold Book a Strategy Call."},
-      {where:"thescalableleader.net", title:"Your main website opens", text:"www.thescalableleader.net", flag:["live","Working. Confirmed as the right place for this tab."]},
-      {where:"Website · Option A", title:"They book a call ($350)", text:"They pay and book a time. GHL captures and tags them automatically.", flag:["live","Already automated."]},
-      {where:"Website · Option B", title:"Or they apply for a consultation", text:"The application saves their details in GHL and tags them. No payment.", flag:["live","Already automated."]},
-      {where:"Email", title:"Applicants get an acknowledgment email", text:"Confirms their application was received.", flag:["live","Already automated."]}
-    ],
-    qs:[
-      {id:"con_sub2", type:"confirm", q:"The short line under the title", proposed:"Keep it as “Coaching and consulting”"},
-      {id:"con_track", type:"choice", q:"Should leads who arrive from the linktree get their own tag in GHL?", help:"Then you can see how many bookings and applications the linktree brings in, separately from other traffic.", options:["Yes, tag them","No, not needed"]}
+ {
+  "id": "strategy",
+  "name": "Book a Strategy Call",
+  "title": "BOOK A STRATEGY CALL",
+  "sub": "A private one-hour session with JC",
+  "icon": "calendar",
+  "featured": true,
+  "status": "built",
+  "purpose": "The main tab, in gold at the top. It opens a page about your private one-hour strategy session and its $350 fee, so only serious prospects book. The booking uses your existing GHL calendar, “TSL Consulting Call”, the same one on your website.",
+  "steps": [
+   {
+    "where": "Linktree",
+    "title": "Visitor taps “Book a Strategy Call”",
+    "text": "The gold “Start here” card at the top. It opens on the same address: linktree.thescalableleader.net/strategy-call."
+   },
+   {
+    "where": "Strategy Call page",
+    "title": "They read about the session",
+    "text": "“Serious growth deserves focused time. Reserve your private strategy session.” Who it's for, how it works, and the $350 fee for one hour.",
+    "flag": [
+     "built",
+     "Page is built. Approve the details below."
     ]
-  },
-  {
-    id:"course", name:"Real Estate Agent Course", title:"REAL ESTATE AGENT COURSE", sub:"Business, leadership, or wealth training", icon:"video", status:"wrong",
-    purpose:"Sells the Legacy Course. The tab will open a Legacy Course marketing page with a clear button to enroll. The page itself is planned in the “Legacy Course page” blueprint, under the phone.",
-    steps:[
-      {where:"Linktree", title:"Visitor taps “Real Estate Agent Course”", text:"", flag:["wrong","Today this opens the “5 Shifts” ebook page. It will be replaced by the Legacy Course page."]},
-      {where:"Legacy Course page", title:"They learn what Legacy is and who it's for", text:"The 5 phases, who's teaching, results from students, what's included.", flag:["todo","Being planned. See the Legacy Course page blueprint."]},
-      {where:"Legacy Course page", title:"They tap “Enroll”", text:""},
-      {where:"Checkout", title:"They pay", text:"Where this happens depends on the option you choose below."},
-      {where:"GHL · Banks Team Advisors", title:"They get access to the Legacy Course", text:"5 modules, starting with “Phase 1: Building Your System”."},
-      {where:"Email", title:"Welcome email with their login", text:"They start learning."}
-    ],
-    qs:[
-      {id:"leg_access", type:"cards", q:"How should buyers get into the course?", help:"This decides how the Enroll button works. Pick the one that fits how you want to run the business.", options:[
-        {v:"All in GHL", d:"Checkout, payment and course access all happen in GHL. Buyers get their login within seconds, with nothing done by hand. Fewest moving parts.", rec:true},
-        {v:"Your payment site, connected to GHL", d:"Keep your current payment software. Each sale is sent to GHL, which unlocks the course automatically. Needs a one-time connection between the two systems."},
-        {v:"Your payment site, access added by hand", d:"Someone on your team adds each buyer to the course after payment. Fine for a few sales; slows down as you grow."}
-      ], other:true, otherLabel:"Something else? Describe it"},
-      {id:"leg_pay", type:"url", q:"If you keep your own payment site: where do people pay today?", help:"Paste the link. Skip this if you chose “All in GHL”."},
-      {id:"leg_state", type:"choice", q:"Which GHL account should new buyers go into?", options:["Banks Team Advisors LA","Banks Team Advisors TX","Depends on the buyer's state"], other:true},
-      {id:"leg_interim", type:"choice", q:"Until the Legacy page is ready, what should this tab do?", options:["Hide it for now","Go straight to the payment page"], other:true}
+   },
+   {
+    "where": "Strategy Call page",
+    "title": "Serious prospects tap “Reserve your session”",
+    "text": "Anyone not quite ready is offered the free application on your website instead."
+   },
+   {
+    "where": "GHL · TSL Consulting Call",
+    "title": "They pick a time and pay $350",
+    "text": "Payment is taken at booking.",
+    "flag": [
+     "live",
+     "Working. Same calendar as thescalableleader.net/book-consulting.html."
     ]
-  },
-  {
-    id:"books", name:"Books & Journals", title:"BOOKS & JOURNALS", sub:"Our books and journals on Lulu", icon:"book", status:"live",
-    purpose:"Shows your books and journals, with the Journal and the RVPT featured first, and sends readers to buy them.",
-    steps:[
-      {where:"Linktree", title:"Visitor taps “Books & Journals”", text:""},
-      {where:"The Leader's Journal", title:"Your books site opens", text:"theleadersjournal.vercel.app", flag:["live","Working. Confirmed as the right place for this tab."]},
-      {where:"The Leader's Journal", title:"The top of the page features the Journal and the RVPT", text:"", flag:["todo","Planned: add the finished RVPT and feature both at the top."]},
-      {where:"Lulu", title:"They pick a book and buy it on Lulu", text:""}
-    ],
-    qs:[
-      {id:"bk_dest", type:"confirm", q:"Where this tab goes", proposed:"Keep it pointing to theleadersjournal.vercel.app"},
-      {id:"bk_rvpt", type:"confirm", q:"The RVPT", proposed:"Add the finished RVPT to The Leader's Journal site"},
-      {id:"bk_hero", type:"confirm", q:"Top of the page", proposed:"Feature the Journal and the RVPT first, at the top of the site"},
-      {id:"bk_rvpt_link", type:"url", q:"Where will people get the RVPT?", help:"Its Lulu link, or another page. Leave empty if it isn't published yet."}
+   },
+   {
+    "where": "GHL workflow",
+    "title": "Confirmation now, text reminder the day before",
+    "text": "They're tagged in GHL as a strategy call booking.",
+    "flag": [
+     "todo",
+     "To be set up in GHL. See “How it's set up in GHL” below."
     ]
-  },
-  {
-    id:"software", name:"Business Software", title:"BUSINESS SOFTWARE", sub:"Request access to our business software", icon:"software", status:"built",
-    purpose:"Introduces your business software for high-end family businesses, and collects requests for access straight into GHL. The page is planned in the “Business Software page” blueprint, under the phone.",
-    steps:[
-      {where:"Linktree", title:"Visitor taps “Business Software”", text:""},
-      {where:"Business Software page", title:"They learn what the software does for family businesses", text:"What it is, who it's for, what makes it different.", flag:["todo","Being planned. See the Business Software page blueprint."]},
-      {where:"Business Software page", title:"They request access", text:"Name, email, phone, business name, and what they need.", flag:["built","The request form is built."]},
-      {where:"GHL", title:"Their request lands in GHL as a tagged contact", text:"", flag:["todo","Which GHL account should receive these?"]},
-      {where:"Your team", title:"Someone follows up with access details", text:""}
+   },
+   {
+    "where": "Call",
+    "title": "One hour with you",
+    "text": ""
+   }
+  ],
+  "qs": [
+   {
+    "id": "sc_price",
+    "type": "confirm",
+    "q": "Price and length",
+    "proposed": "$350 for a one-hour session"
+   },
+   {
+    "id": "sc_cal",
+    "type": "confirm",
+    "q": "Booking calendar",
+    "proposed": "Use your existing GHL calendar “TSL Consulting Call”, the same one on your website's booking page"
+   },
+   {
+    "id": "sc_policy",
+    "type": "confirm",
+    "q": "If someone can't make it",
+    "proposed": "They can reschedule"
+   },
+   {
+    "id": "cal_who",
+    "type": "confirm",
+    "q": "Who takes the calls",
+    "proposed": "JC takes every strategy call"
+   },
+   {
+    "id": "cal_after",
+    "type": "confirm",
+    "q": "After someone books",
+    "proposed": "A confirmation email right after booking, and a text reminder the day before"
+   },
+   {
+    "id": "sc_copy",
+    "type": "cards",
+    "q": "Which headline do you prefer for the Strategy Call page?",
+    "options": [
+     {
+      "v": "Serious growth deserves focused time. / Reserve your private strategy session.",
+      "d": "Warm and premium. Signals the fee without saying “paid”.",
+      "rec": true
+     },
+     {
+      "v": "Your business deserves an hour of real focus. / Reserve your private session with JC.",
+      "d": "More personal, puts your name in the headline."
+     },
+     {
+      "v": "Clarity is worth investing in. / Reserve your private strategy session.",
+      "d": "Shorter. Frames the fee as an investment."
+     }
     ],
-    qs:[
-      {id:"sw_acct", type:"text", q:"Which GHL account should these requests go into?"},
-      {id:"sw_follow", type:"text", q:"Who follows up, and within how long?", help:"For example: Sarah, within 24 hours."}
+    "other": true,
+    "otherLabel": "Or write your own"
+   },
+   {
+    "id": "sc_prep",
+    "type": "textarea",
+    "q": "What should people answer when they book?",
+    "help": "For example: business type, yearly revenue, biggest challenge right now."
+   }
+  ],
+  "info": {
+   "title": "How it's set up in GHL",
+   "lede": "Most of this already exists. Only the follow-up workflow is new.",
+   "items": [
+    "<b>Calendar: “TSL Consulting Call”.</b> Already live: 1 hour, $350 taken at booking. Confirm rescheduling is switched on and you're the host.",
+    "<b>Workflow: “TSL Strategy Call – Booked”.</b> Starts when someone books that calendar. Tags them, sends the confirmation email, waits until the day before, then sends a text reminder.",
+    "<b>Texting.</b> The reminder needs the sub-account's texting number to be registered (A2P), and the booking form must ask for a phone number.",
+    "<b>Build it with GHL's AI.</b> Paste the prompt below into GHL's AI workflow builder, then review each step before publishing."
+   ],
+   "prompt": "Create a workflow named \"TSL Strategy Call – Booked\".\n\nTrigger: a contact books an appointment in the calendar \"TSL Consulting Call\".\n\nActions, in order:\n1. Add the tag \"strategy-call-booked\".\n2. Send an email right away confirming the booking. Include the appointment date and time, the meeting link, and the reschedule link. Warm, professional tone, signed by JC.\n3. Wait until 1 day before the appointment.\n4. Send an SMS reminder: the appointment time tomorrow, and the reschedule link if they need a different time."
+  },
+  "outcome": "A serious prospect books and pays for a private one-hour session with JC, with no back and forth.",
+  "expect": [
+   "The $350 fee keeps casual browsers out, so the calendar fills with people who are ready.",
+   "Every booking arrives in GHL tagged as coming from the linktree.",
+   "A confirmation goes out at once. JC asked for a reminder 2 hours before the call, and the plan also has a text the day before."
+  ],
+  "suggest": "After each call, send one follow-up that points to the one program that fits, on the Courses & Programs card. The call then becomes the bridge from a free visitor to an enrolled client."
+ },
+ {
+  "id": "consulting",
+  "name": "Business & Wealth Consulting",
+  "title": "BUSINESS & WEALTH CONSULTING",
+  "sub": "Coaching and consulting",
+  "icon": "chart",
+  "status": "live",
+  "purpose": "Sends visitors to JC's main website, thescalableleader.net, where they learn how JC coaches and then book a time on JC's calendar. Second card, right under Book a Strategy Call.",
+  "steps": [
+   {
+    "where": "Linktree",
+    "title": "Visitor taps “Business & Wealth Consulting”",
+    "text": "Second card, under the gold Book a Strategy Call."
+   },
+   {
+    "where": "thescalableleader.net",
+    "title": "JC's main website opens",
+    "text": "They read how the coaching works and who it is for.",
+    "flag": [
+     "live",
+     "Working. Confirmed as the right place for this card."
     ]
-  },
-  {
-    id:"tk", name:"TK Incorporated", title:"TK INCORPORATED", sub:"Book your appointment", icon:"briefcase", status:"todo",
-    purpose:"TK Incorporated gets its own landing page, built by you. Once it's live, the linktree tab simply points to it.",
-    steps:[
-      {where:"Linktree", title:"Visitor taps “TK Incorporated”", text:""},
-      {where:"Your TK Incorporated page", title:"Your page opens", text:"", flag:["todo","You build this page. The kit below makes it quick."]},
-      {where:"Your TK Incorporated page", title:"They book or get in touch", text:""}
-    ],
-    qs:[
-      {id:"tk_what", type:"textarea", q:"What is TK Incorporated?", help:"One or two sentences. What it does, and whether it's your business or a partner's."},
-      {id:"tk_who", type:"text", q:"Who is it for?", help:"For example: business owners who need help with taxes and compliance."},
-      {id:"tk_action", type:"choice", q:"What should visitors do on the page?", options:["Book a call","Send an enquiry","Buy a service"], other:true},
-      {id:"tk_link", type:"url", q:"Booking or enquiry link for the page's main button"},
-      {id:"tk_sub", type:"text", q:"The short line under the tab title", help:"Right now it reads: “Book your appointment”"},
-      {id:"tk_page", type:"url", q:"When your page is live, paste its link here", help:"We'll point the linktree tab to it."}
-    ],
-    diy:true
-  },
-  {
-    id:"contact", name:"Contact Us", title:"CONTACT US", sub:"Email, WhatsApp and more", icon:"mail", status:"live",
-    purpose:"For anyone who wants to reach you without booking a call.",
-    steps:[
-      {where:"Linktree", title:"Visitor taps “Contact Us”", text:""},
-      {where:"GHL page", title:"Your contact page opens", text:"grow.thescalableleader.net/contactpage", flag:["live","Working."]},
-      {where:"Contact page", title:"They email or message you", text:""}
-    ],
-    qs:[
-      {id:"ct_methods", type:"choice", q:"Which ways should people reach you?", options:["Email","WhatsApp","Phone","Contact form"], multi:true},
-      {id:"ct_email", type:"text", q:"Is support@thescalableleader.net the right email?", help:"If not, write the correct one."}
+   },
+   {
+    "where": "thescalableleader.net",
+    "title": "They tap “Book with JC”",
+    "text": "The main button opens JC's calendar.",
+    "flag": [
+     "todo",
+     "Proposed: make this the main button. See the question below."
     ]
-  }
+   },
+   {
+    "where": "GHL · JC's calendar",
+    "title": "They pick a time and answer one focus question",
+    "text": "Leadership, organization or wealth. JC chose this question already.",
+    "flag": [
+     "live",
+     "Working. The booking page and its automation already exist."
+    ]
+   },
+   {
+    "where": "Email and text",
+    "title": "Confirmation now, reminders before the call",
+    "text": "A reminder the day before and again 2 hours before.",
+    "flag": [
+     "todo",
+     "Add the 2 hour reminder next to the existing confirmation."
+    ]
+   },
+   {
+    "where": "Call",
+    "title": "One conversation with JC",
+    "text": "JC recommends the one program that fits."
+   },
+   {
+    "where": "Courses & Programs",
+    "title": "They enroll in the program JC recommends",
+    "text": "The enroll page closes the sale."
+   }
+  ],
+  "qs": [
+   {
+    "id": "con_sub2",
+    "type": "confirm",
+    "q": "The short line under the title",
+    "proposed": "Keep it as “Coaching and consulting”"
+   },
+   {
+    "id": "con_track",
+    "type": "choice",
+    "q": "Should leads who arrive from the linktree get their own tag in GHL?",
+    "help": "Then you can see how many bookings and applications the linktree brings in, separately from other traffic.",
+    "options": [
+     "Yes, tag them",
+     "No, not needed"
+    ]
+   },
+   {
+    "id": "con_calendar",
+    "type": "choice",
+    "q": "Which calendar should the website's booking button use?",
+    "help": "One calendar keeps JC's schedule, price and reminders in one place.",
+    "options": [
+     "The same calendar as the Strategy Call (recommended)",
+     "A separate calendar for website bookings"
+    ]
+   },
+   {
+    "id": "con_button",
+    "type": "confirm",
+    "q": "The main button on thescalableleader.net",
+    "proposed": "The main button reads “Book with JC” and opens JC's calendar. The free application stays as a smaller second option."
+   },
+   {
+    "id": "con_remind",
+    "type": "confirm",
+    "q": "Reminders before every call",
+    "proposed": "A text the day before and a second reminder 2 hours before the call"
+   }
+  ],
+  "outcome": "A visitor who wants coaching understands how JC works, then lands on JC's calendar in two taps.",
+  "expect": [
+   "More booked calls from people who read first and then decide.",
+   "Everyone who books, from any card, ends up in the same GHL calendar and the same list.",
+   "The free application stays available for people who are not ready to pay."
+  ],
+  "suggest": "Keep one calendar. The Strategy Call card and the website's booking button should land on the same GHL calendar, so JC has one schedule, one price, one reminder sequence and one list of who booked. The two cards then do different jobs. Strategy Call is for someone ready to book now. Business & Wealth Consulting is for someone who wants to read first and then book. On the website, make “Book with JC” the main button and keep the free application as a smaller second option."
+ },
+ {
+  "id": "books",
+  "name": "Books & Journals",
+  "title": "BOOKS & JOURNALS",
+  "sub": "Our books and journals on Lulu",
+  "icon": "book",
+  "status": "live",
+  "purpose": "Opens journals.thescalableleader.net, the home for JC's books and journals, and sends readers to buy them.",
+  "steps": [
+   {
+    "where": "Linktree",
+    "title": "Visitor taps “Books & Journals”",
+    "text": ""
+   },
+   {
+    "where": "journals.thescalableleader.net",
+    "title": "JC's books and journals site opens",
+    "text": "It has its own address and its own site.",
+    "flag": [
+     "live",
+     "Working. Confirmed as the right place for this card."
+    ]
+   },
+   {
+    "where": "Journals site",
+    "title": "They see the Leader's Journal first",
+    "text": "",
+    "flag": [
+     "todo",
+     "JC asked for lanes: the Regal book, the journals and the RVPT curriculum. This is the next piece to design on that site."
+    ]
+   },
+   {
+    "where": "Lulu",
+    "title": "They pick a book and buy it on Lulu",
+    "text": ""
+   }
+  ],
+  "qs": [
+   {
+    "id": "bk_dest",
+    "type": "confirm",
+    "q": "Where this tab goes",
+    "proposed": "Keep it pointing to theleadersjournal.vercel.app"
+   },
+   {
+    "id": "bk_rvpt",
+    "type": "confirm",
+    "q": "The RVPT",
+    "proposed": "Add the finished RVPT to The Leader's Journal site"
+   },
+   {
+    "id": "bk_hero",
+    "type": "confirm",
+    "q": "Top of the page",
+    "proposed": "Feature the Journal and the RVPT first, at the top of the site"
+   },
+   {
+    "id": "bk_rvpt_link",
+    "type": "url",
+    "q": "Where will people get the RVPT?",
+    "help": "Its Lulu link, or another page. Leave empty if it isn't published yet."
+   },
+   {
+    "id": "bk_lanes",
+    "type": "confirm",
+    "q": "How the journals site is organized",
+    "proposed": "Three clear lanes: the Regal book, the journals, and the RVPT curriculum. Each lane gets one banner and one button."
+   }
+  ],
+  "outcome": "A reader finds the right book or journal in seconds and buys it.",
+  "expect": [
+   "The journals stay front and center on the linktree.",
+   "The RVPT curriculum is added to that site only when JC decides it should appear there.",
+   "Orders are completed on Lulu."
+  ]
+ },
+ {
+  "id": "software",
+  "name": "Business Software",
+  "title": "BUSINESS SOFTWARE",
+  "sub": "Request access to our business software",
+  "icon": "software",
+  "status": "built",
+  "purpose": "Introduces your business software for high-end family businesses, and collects requests for access straight into GHL. The page is planned in the “Business Software page” blueprint, under the phone.",
+  "steps": [
+   {
+    "where": "Linktree",
+    "title": "Visitor taps “Business Software”",
+    "text": ""
+   },
+   {
+    "where": "Business Software page",
+    "title": "They learn what the software does for family businesses",
+    "text": "What it is, who it's for, what makes it different.",
+    "flag": [
+     "todo",
+     "Being planned. See the Business Software page blueprint."
+    ]
+   },
+   {
+    "where": "Business Software page",
+    "title": "They request access",
+    "text": "Name, email, phone, business name, and what they need.",
+    "flag": [
+     "built",
+     "The request form is built."
+    ]
+   },
+   {
+    "where": "GHL",
+    "title": "Their request lands in GHL as a tagged contact",
+    "text": "",
+    "flag": [
+     "todo",
+     "Which GHL account should receive these?"
+    ]
+   },
+   {
+    "where": "Your team",
+    "title": "Someone follows up with access details",
+    "text": ""
+   }
+  ],
+  "qs": [
+   {
+    "id": "sw_acct",
+    "type": "text",
+    "q": "Which GHL account should these requests go into?"
+   },
+   {
+    "id": "sw_follow",
+    "type": "text",
+    "q": "Who follows up, and within how long?",
+    "help": "For example: Sarah, within 24 hours."
+   },
+   {
+    "id": "sw_sla",
+    "type": "choice",
+    "q": "How quickly should every access request get a first reply?",
+    "options": [
+     "Same day",
+     "Within 24 hours",
+     "Within 48 hours"
+    ]
+   }
+  ],
+  "outcome": "A qualified family-business owner asks for access and arrives in GHL as a tagged contact.",
+  "expect": [
+   "Access stays by request, so every inquiry is a conversation JC chooses to have.",
+   "The request form starts at app.thescalableleader.net/intake, as JC specified.",
+   "Everyone who asks is tagged with the linktree as their source."
+  ]
+ },
+ {
+  "id": "course",
+  "name": "Courses & Programs",
+  "title": "COURSES & PROGRAMS",
+  "sub": "Leadership, wealth and real estate",
+  "icon": "video",
+  "status": "built",
+  "purpose": "The home for everything JC teaches. One page shows the three programs side by side, then the two bundles, then the real estate course on its own. This card replaced “Real Estate Agent Course”.",
+  "steps": [
+   {
+    "where": "Linktree",
+    "title": "Visitor taps “Courses & Programs”",
+    "text": "The card opens resources.thescalableleader.net/courses.",
+    "flag": [
+     "live",
+     "Working. This card replaced “Real Estate Agent Course” on 16 December."
+    ]
+   },
+   {
+    "where": "Courses page · the three programs",
+    "title": "They compare RVPT Leadership Coaching, Copyrighted Leadership Coaching and Wealth Matrix",
+    "text": "Each program has its own card with what is inside and its own Enroll button.",
+    "flag": [
+     "live",
+     "Working."
+    ]
+   },
+   {
+    "where": "Courses page · the bundles",
+    "title": "They see the Mini-Bundle and the Complete Package",
+    "text": "Each bundle sits under the programs it contains, so the saving is easy to see.",
+    "flag": [
+     "live",
+     "Working."
+    ]
+   },
+   {
+    "where": "Courses page · real estate",
+    "title": "Real estate professionals find their own section",
+    "text": "Legacy Real Estate Coaching, with a “Join Legacy Coaching” button.",
+    "flag": [
+     "built",
+     "The button opens the existing Legacy sales page. See the questions below."
+    ]
+   },
+   {
+    "where": "Wealth Matrix page",
+    "title": "They can read more about Wealth Matrix",
+    "text": "resources.thescalableleader.net/wealth-matrix",
+    "flag": [
+     "live",
+     "Working."
+    ]
+   },
+   {
+    "where": "Enroll page",
+    "title": "They tap Enroll and pay",
+    "text": "Each program and bundle has an enroll page.",
+    "flag": [
+     "todo",
+     "The pages open. A full test purchase, from tap to course access, is still to do."
+    ]
+   },
+   {
+    "where": "Client portal",
+    "title": "They sign in to their courses",
+    "text": "“Already a member? Sign in to your courses” sits at the foot of every page."
+   }
+  ],
+  "qs": [
+   {
+    "id": "leg_access",
+    "type": "cards",
+    "q": "How should buyers get into the course?",
+    "help": "This decides how the Enroll button works. Pick the one that fits how you want to run the business.",
+    "options": [
+     {
+      "v": "All in GHL",
+      "d": "Checkout, payment and course access all happen in GHL. Buyers get their login within seconds, with nothing done by hand. Fewest moving parts.",
+      "rec": true
+     },
+     {
+      "v": "Your payment site, connected to GHL",
+      "d": "Keep your current payment software. Each sale is sent to GHL, which unlocks the course automatically. Needs a one-time connection between the two systems."
+     },
+     {
+      "v": "Your payment site, access added by hand",
+      "d": "Someone on your team adds each buyer to the course after payment. Fine for a few sales; slows down as you grow."
+     }
+    ],
+    "other": true,
+    "otherLabel": "Something else? Describe it"
+   },
+   {
+    "id": "leg_pay",
+    "type": "url",
+    "q": "If you keep your own payment site: where do people pay today?",
+    "help": "Paste the link. Skip this if you chose “All in GHL”."
+   },
+   {
+    "id": "leg_state",
+    "type": "choice",
+    "q": "Which GHL account should new buyers go into?",
+    "options": [
+     "Banks Team Advisors LA",
+     "Banks Team Advisors TX",
+     "Depends on the buyer's state"
+    ],
+    "other": true
+   },
+   {
+    "id": "leg_interim",
+    "type": "choice",
+    "q": "Until the Legacy page is ready, what should this tab do?",
+    "options": [
+     "Hide it for now",
+     "Go straight to the payment page"
+    ],
+    "other": true
+   },
+   {
+    "id": "c_prices",
+    "type": "choice",
+    "q": "Should the Courses page show prices?",
+    "help": "Today it does not. A visitor who wants a price can book a call.",
+    "options": [
+     "Keep prices off, discuss on the call",
+     "Show prices on every program and bundle",
+     "Show prices on the bundles only"
+    ]
+   },
+   {
+    "id": "c_legacy",
+    "type": "textarea",
+    "q": "Is there a free Legacy Coaching as well as the paid course?",
+    "help": "The records we can see show one paid course with a Tool Kit bonus. If a free version exists, tell us where it lives and who it is for, so the button can be worded correctly."
+   },
+   {
+    "id": "c_signup",
+    "type": "confirm",
+    "q": "A short sign-up box at the foot of the pages",
+    "proposed": "Name and email, saved into GHL, for visitors who are not ready to enroll. JC can then send them his journals, a program guide or a call invitation."
+   },
+   {
+    "id": "c_wm",
+    "type": "confirm",
+    "q": "Wealth Matrix",
+    "proposed": "Keep Wealth Matrix on its own page, reached from the Courses page, instead of giving it a separate card on the linktree."
+   }
+  ],
+  "outcome": "A visitor compares the programs, finds the right one or the right bundle, and enrolls without asking JC a question first.",
+  "expect": [
+   "Three programs shown together, so nobody has to open three pages to compare them.",
+   "Bundles directly below, each tile under the program it contains.",
+   "Real estate kept in its own section, because it speaks to a different audience.",
+   "A Main Menu link on every page, so no one gets stuck.",
+   "A source label on every button, so GHL shows which program and which card produced each enrollment."
+  ],
+  "suggest": "Let the visitor see each program before the bundles. People trust a bundle once they understand its parts. Keep prices off the pages until JC decides, because programs at this level usually sell best on a call. The Strategy Call card then feeds this page: the call recommends one program, and this page closes it."
+ },
+ {
+  "id": "tk",
+  "name": "KFTK, Inc.",
+  "title": "KFTK, INC.",
+  "sub": "Faith Based Opportunities",
+  "icon": "briefcase",
+  "status": "todo",
+  "purpose": "The home of Kings For The Kingdom: ministry opportunities, speaking engagements, the curriculum and the book Regal. Today the card opens the general contact page. A dedicated page is the planned upgrade.",
+  "steps": [
+   {
+    "where": "Linktree",
+    "title": "Visitor taps “KFTK, Inc.”",
+    "text": ""
+   },
+   {
+    "where": "Contact page",
+    "title": "Today: the general contact page opens",
+    "text": "grow.thescalableleader.net/contactpage",
+    "flag": [
+     "wrong",
+     "Works, but it does not yet speak to ministry visitors."
+    ]
+   },
+   {
+    "where": "KFTK page",
+    "title": "Planned: a page for ministry visitors",
+    "text": "Three clear next steps: book a speaking engagement, buy the curriculum, or buy Regal.",
+    "flag": [
+     "todo",
+     "Waiting on JC's decision and the answers below."
+    ]
+   }
+  ],
+  "qs": [
+   {
+    "id": "tk_what",
+    "type": "textarea",
+    "q": "What is KFTK, Inc.?",
+    "help": "One or two sentences. What it does, and whether it's your business or a partner's."
+   },
+   {
+    "id": "tk_who",
+    "type": "text",
+    "q": "Who is it for?",
+    "help": "For example: business owners who need help with taxes and compliance."
+   },
+   {
+    "id": "tk_action",
+    "type": "choice",
+    "q": "What should visitors do on the page?",
+    "options": [
+     "Book a call",
+     "Send an enquiry",
+     "Buy a service"
+    ],
+    "other": true
+   },
+   {
+    "id": "tk_link",
+    "type": "url",
+    "q": "Booking or enquiry link for the page's main button"
+   },
+   {
+    "id": "tk_sub",
+    "type": "text",
+    "q": "The short line under the tab title",
+    "help": "Right now it reads: “Book your appointment”"
+   },
+   {
+    "id": "tk_page",
+    "type": "url",
+    "q": "When your page is live, paste its link here",
+    "help": "We'll point the linktree tab to it."
+   },
+   {
+    "id": "kf_route",
+    "type": "cards",
+    "q": "Who builds the KFTK page?",
+    "options": [
+     {
+      "v": "We build it in the same funnel as Courses & Programs",
+      "d": "Same look, same Main Menu, one place to maintain. Fastest.",
+      "rec": true
+     },
+     {
+      "v": "JC builds it with the kit below",
+      "d": "JC controls every word; we point the card to it when it is live."
+     },
+     {
+      "v": "Keep the contact page for now",
+      "d": "No change until the ministry plans are settled."
+     }
+    ],
+    "other": true,
+    "otherLabel": "Something else? Describe it"
+   }
+  ],
+  "diy": true,
+  "outcome": "A ministry visitor reaches the right next step: book JC to speak, buy the curriculum or buy the book.",
+  "expect": [
+   "One page, three buttons, one purpose each.",
+   "Speaking requests arrive in GHL with the KFTK label.",
+   "The page uses the same premium look as the rest of the linktree."
+  ]
+ },
+ {
+  "id": "contact",
+  "name": "Contact Us",
+  "title": "CONTACT US",
+  "sub": "Email, phone or send us a message",
+  "icon": "mail",
+  "status": "live",
+  "purpose": "For anyone who wants to reach you without booking a call.",
+  "steps": [
+   {
+    "where": "Linktree",
+    "title": "Visitor taps “Contact Us”",
+    "text": ""
+   },
+   {
+    "where": "GHL page",
+    "title": "Your contact page opens",
+    "text": "grow.thescalableleader.net/contactpage",
+    "flag": [
+     "live",
+     "Working."
+    ]
+   },
+   {
+    "where": "Contact page",
+    "title": "They email or message you",
+    "text": ""
+   }
+  ],
+  "qs": [
+   {
+    "id": "ct_methods",
+    "type": "choice",
+    "q": "Which ways should people reach you?",
+    "options": [
+     "Email",
+     "WhatsApp",
+     "Phone",
+     "Contact form"
+    ],
+    "multi": true
+   },
+   {
+    "id": "ct_email",
+    "type": "text",
+    "q": "Is support@thescalableleader.net the right email?",
+    "help": "If not, write the correct one."
+   }
+  ],
+  "outcome": "Anyone who just wants to talk reaches JC's team without booking anything.",
+  "expect": [
+   "Email, phone and a contact form, as JC chose.",
+   "Every message arrives in GHL as a contact, labeled as coming from the linktree."
+  ]
+ }
 ];
 
 const SIDE = [
-  {
-    id:"general", name:"General questions", status:"todo",
-    purpose:"A few questions about the page as a whole: the address, ownership, and the look.",
-    stepsTitle:"How people find it",
-    steps:[
-      {where:"Anywhere", title:"Someone sees your link in a bio, email or QR code", text:"links.thescalableleader.net"},
-      {where:"Linktree", title:"Your linktree opens", text:"Your photo, name, headline and the tabs."},
-      {where:"Linktree", title:"They tap the tab that fits what they need", text:"Each tab leads to one clear next step."}
-    ],
-    qs:[
-      {id:"g_domain", type:"confirm", q:"The linktree's address", proposed:"links.thescalableleader.net"},
-      {id:"g_github", type:"text", q:"What's your GitHub username?", help:"Your copy of the linktree's code will live in your own GitHub. If you don't have an account yet, sign up with Google; if you already have one, sign in."},
-      {id:"g_godaddy", type:"choice", q:"Can you give us Delegate Access in GoDaddy?", help:"It lets us add the links. address without your password. You keep ownership and can remove access at any time.", options:["Yes","Let's talk first"]},
-      {id:"g_social", type:"choice", q:"The social icons link to The Banks Team YouTube and Instagram. Keep them?", options:["Keep them","Use TSL accounts instead","Add more"], other:true, otherLabel:"Paste the links"},
-      {id:"g_head", type:"confirm", q:"The linktree headline", proposed:"Build wealth. Grow your business. Create lasting impact."},
-      {id:"g_order", type:"textarea", q:"Would you change the order of the tabs, or add or remove any?"},
-      {id:"g_missing", type:"textarea", q:"Anything else the linktree should do?"}
+ {
+  "id": "overview",
+  "name": "The plan: outcomes and expectations",
+  "status": "built",
+  "purpose": "The linktree is the one page every client goes to. Each card has one job and one next step. This view shows the whole plan: what we are building, what it should achieve, and what to expect.",
+  "stepsTitle": "The client journey, start to finish",
+  "steps": [
+   {
+    "where": "Anywhere",
+    "title": "Someone sees JC's link",
+    "text": "In a bio, an email signature, a QR code or a message: linktree.thescalableleader.net."
+   },
+   {
+    "where": "Linktree",
+    "title": "They pick the card that matches what they need",
+    "text": "Seven cards, each with one purpose: book, learn, read, request, enroll, serve, ask."
+   },
+   {
+    "where": "The card's page",
+    "title": "They take one clear next step",
+    "text": "A booking, a program, a book, an access request or a message. One main button per page."
+   },
+   {
+    "where": "GHL",
+    "title": "They are recorded with the card that sent them",
+    "text": "Every link carries a source label, so JC can see which card brings which leads.",
+    "flag": [
+     "live",
+     "Working on the linktree cards and the Courses pages."
     ]
-  },
-  {
-    id:"legacy_page", name:"Legacy Course page", status:"todo",
-    purpose:"The marketing page the “Real Estate Agent Course” tab will open. Each block below is one section of the page, top to bottom. Your answers become the words on it.",
-    stepsTitle:"The page, section by section",
-    steps:[
-      {where:"Section 1 · Hero", title:"Headline, one-line promise, and the Enroll button", text:"What the course does for an agent, in one breath."},
-      {where:"Section 2 · The problem", title:"What agents struggle with today", text:"So the reader thinks: “that's me”."},
-      {where:"Section 3 · What's inside", title:"The 5 phases of Legacy", text:"Taken from the course in GHL, starting with “Phase 1: Building Your System (Marketing & Operations)”."},
-      {where:"Section 4 · Your teacher", title:"Who JC is, and why agents should learn from him", text:""},
-      {where:"Section 5 · Results", title:"What students say and achieve", text:""},
-      {where:"Section 6 · The offer", title:"Everything included, and the price", text:"Lessons, quizzes, the DISC assessment, live sessions, plus any bonuses."},
-      {where:"Section 7 · Guarantee and FAQ", title:"Answers to the questions agents ask before buying", text:""},
-      {where:"Section 8 · Final call", title:"One last Enroll button", text:""}
-    ],
-    qs:[
-      {id:"leg_who", type:"textarea", q:"Who is the Legacy Course for?", help:"One or two sentences, in your words. For example: agents in their first five years who want a steady system for leads."},
-      {id:"leg_result", type:"textarea", q:"What's the biggest result students get from it?"},
-      {id:"leg_problems", type:"textarea", q:"What are the three biggest struggles of the agents you help?"},
-      {id:"leg_outline", type:"confirm", q:"What's inside", proposed:"List the 5 phases on the page, using the titles from the course in GHL"},
-      {id:"leg_bio", type:"textarea", q:"Your story in a few lines: experience, results, why you teach this", help:"Or tell us where to find a bio we can use."},
-      {id:"leg_proof", type:"textarea", q:"Testimonials or student results we can use", help:"Paste them here, or tell us where to find them."},
-      {id:"leg_price", type:"text", q:"Price, and is it one payment, a plan, or a subscription?"},
-      {id:"leg_extras", type:"choice", q:"Should the Legacy Tool Kit or the Agency Accelerator Course appear on the page?", options:["Legacy only","Add the Tool Kit as a bonus","Add the Tool Kit as an upgrade","Add Agency Accelerator"], multi:true},
-      {id:"leg_guarantee", type:"choice", q:"Do you offer a guarantee?", options:["No guarantee","Money back within 14 days","Money back within 30 days"], other:true},
-      {id:"leg_faq", type:"textarea", q:"What do agents usually ask before they buy?", help:"We'll turn these into the FAQ."}
+   },
+   {
+    "where": "JC's team",
+    "title": "Follow-up begins",
+    "text": "Confirmation, reminders, and a recommended next step.",
+    "flag": [
+     "todo",
+     "Partly built. Each card shows what is still to do."
     ]
-  },
-  {
-    id:"software_page", name:"Business Software page", status:"todo",
-    purpose:"The page the “Business Software” tab will open. It introduces the software to high-end family businesses and ends with the request-access form. Each block below is one section of the page.",
-    stepsTitle:"The page, section by section",
-    steps:[
-      {where:"Section 1 · Hero", title:"What the software is, in one line", text:"With a Request Access button."},
-      {where:"Section 2 · Who it's for", title:"High-end family businesses", text:"Speaks directly to owners and families running significant businesses."},
-      {where:"Section 3 · The problem", title:"What those families deal with today without it", text:""},
-      {where:"Section 4 · What makes it different", title:"Why it's not like anything else on the market", text:""},
-      {where:"Section 5 · The software", title:"Each product, with a short description", text:""},
-      {where:"Section 6 · Privacy and trust", title:"How family information is protected", text:"Matters most to this audience."},
-      {where:"Section 7 · Request access", title:"The request form", text:"", flag:["built","Already built and connected to GHL."]}
-    ],
-    qs:[
-      {id:"sw_type", type:"choice", q:"What best describes the software you're creating?", help:"Pick all that apply.", options:["Business operations","Finance and wealth tracking","Family office tools","CRM and automation","AI assistants"], multi:true, other:true, otherLabel:"Something else? Describe it"},
-      {id:"sw_name", type:"textarea", q:"What is each product called?", help:"If there's more than one, list each with one line about what it does."},
-      {id:"sw_diff", type:"textarea", q:"What makes it different from what's already on the market?"},
-      {id:"sw_family", type:"textarea", q:"How does it help high-end family businesses specifically?"},
-      {id:"sw_problem", type:"textarea", q:"What problem do those families face today without it?"},
-      {id:"sw_trust", type:"textarea", q:"Privacy and security: what should families know?"},
-      {id:"sw_access", type:"choice", q:"How exclusive is access?", options:["Invite only","Waitlist","Open to anyone who requests"]},
-      {id:"sw_extra", type:"textarea", q:"Anything else the request form should ask?", help:"For example: family size, industry, current tools."}
+   },
+   {
+    "where": "Every page",
+    "title": "A Main Menu link leads back to the linktree",
+    "text": "Visitors always have a way back.",
+    "flag": [
+     "live",
+     "Working on the Courses and Wealth Matrix pages."
     ]
-  }
+   }
+  ],
+  "outcome": "One address that turns a visitor into a booked call, an enrolled client, a reader or a lead, with no dead ends.",
+  "expect": [
+   "Live today: the linktree, the Courses & Programs page and the Wealth Matrix page.",
+   "Live and unchanged: Strategy Call, the main website, the journals site, the software request form and Contact.",
+   "Next: the sign-up box, the KFTK page, a full test enrollment, follow-up emails and reminders.",
+   "Every older address still works and forwards to the new one."
+  ],
+  "suggest": "Treat the linktree as the front desk and the Strategy Call as the front door. Anyone unsure which card to pick is pointed to the Strategy Call. Every other card serves someone who already knows what they want. After each call, JC recommends one program, and its enroll page closes the sale. The path is clean: Linktree, Strategy Call, Program, Client portal.",
+  "qs": [
+   {
+    "id": "ov_one",
+    "type": "confirm",
+    "q": "The linktree is the one page clients go to",
+    "proposed": "One address, linktree.thescalableleader.net, in every bio, email signature and QR code."
+   },
+   {
+    "id": "ov_door",
+    "type": "confirm",
+    "q": "The default for anyone unsure",
+    "proposed": "The Strategy Call is the first step for anyone who does not know which card to choose."
+   },
+   {
+    "id": "ov_menu",
+    "type": "confirm",
+    "q": "A way back on every page",
+    "proposed": "Every page we build has a Main Menu link that returns to the linktree."
+   },
+   {
+    "id": "ov_success",
+    "type": "textarea",
+    "q": "What would make the first 90 days a success?",
+    "help": "For example: how many booked calls a month, how many enrollments, or how many new contacts."
+   }
+  ]
+ },
+ {
+  "id": "general",
+  "name": "General questions",
+  "status": "todo",
+  "purpose": "A few questions about the page as a whole: the address, ownership, and the look.",
+  "stepsTitle": "How people find it",
+  "steps": [
+   {
+    "where": "Anywhere",
+    "title": "Someone sees your link in a bio, email or QR code",
+    "text": "linktree.thescalableleader.net"
+   },
+   {
+    "where": "Linktree",
+    "title": "Your linktree opens",
+    "text": "JC's photo, name, headline and the seven cards."
+   },
+   {
+    "where": "Linktree",
+    "title": "They tap the tab that fits what they need",
+    "text": "Each tab leads to one clear next step."
+   }
+  ],
+  "qs": [
+   {
+    "id": "g_domain",
+    "type": "confirm",
+    "q": "The linktree's address",
+    "proposed": "links.thescalableleader.net"
+   },
+   {
+    "id": "g_github",
+    "type": "text",
+    "q": "What's your GitHub username?",
+    "help": "Your copy of the linktree's code will live in your own GitHub. If you don't have an account yet, sign up with Google; if you already have one, sign in."
+   },
+   {
+    "id": "g_godaddy",
+    "type": "choice",
+    "q": "Can you give us Delegate Access in GoDaddy?",
+    "help": "It lets us add the links. address without your password. You keep ownership and can remove access at any time.",
+    "options": [
+     "Yes",
+     "Let's talk first"
+    ]
+   },
+   {
+    "id": "g_social",
+    "type": "choice",
+    "q": "The social icons link to The Banks Team YouTube and Instagram. Keep them?",
+    "options": [
+     "Keep them",
+     "Use TSL accounts instead",
+     "Add more"
+    ],
+    "other": true,
+    "otherLabel": "Paste the links"
+   },
+   {
+    "id": "g_head",
+    "type": "confirm",
+    "q": "The linktree headline",
+    "proposed": "Build wealth. Grow your business. Create lasting impact."
+   },
+   {
+    "id": "g_order",
+    "type": "textarea",
+    "q": "Would you change the order of the tabs, or add or remove any?"
+   },
+   {
+    "id": "g_missing",
+    "type": "textarea",
+    "q": "Anything else the linktree should do?"
+   },
+   {
+    "id": "g_domain2",
+    "type": "confirm",
+    "q": "The linktree's final address",
+    "proposed": "linktree.thescalableleader.net. It replaces the planned links. address. Every older address forwards to it."
+   }
+  ]
+ },
+ {
+  "id": "legacy_page",
+  "name": "Legacy Course page",
+  "status": "todo",
+  "purpose": "Superseded for now. The Courses & Programs page links to the existing Legacy sales page, so this separate page is on hold. JC's answers below stay on file in case it is built later.",
+  "stepsTitle": "The page, section by section",
+  "steps": [
+   {
+    "where": "Section 1 · Hero",
+    "title": "Headline, one-line promise, and the Enroll button",
+    "text": "What the course does for an agent, in one breath."
+   },
+   {
+    "where": "Section 2 · The problem",
+    "title": "What agents struggle with today",
+    "text": "So the reader thinks: “that's me”."
+   },
+   {
+    "where": "Section 3 · What's inside",
+    "title": "The 5 phases of Legacy",
+    "text": "Taken from the course in GHL, starting with “Phase 1: Building Your System (Marketing & Operations)”."
+   },
+   {
+    "where": "Section 4 · Your teacher",
+    "title": "Who JC is, and why agents should learn from him",
+    "text": ""
+   },
+   {
+    "where": "Section 5 · Results",
+    "title": "What students say and achieve",
+    "text": ""
+   },
+   {
+    "where": "Section 6 · The offer",
+    "title": "Everything included, and the price",
+    "text": "Lessons, quizzes, the DISC assessment, live sessions, plus any bonuses."
+   },
+   {
+    "where": "Section 7 · Guarantee and FAQ",
+    "title": "Answers to the questions agents ask before buying",
+    "text": ""
+   },
+   {
+    "where": "Section 8 · Final call",
+    "title": "One last Enroll button",
+    "text": ""
+   }
+  ],
+  "qs": [
+   {
+    "id": "leg_who",
+    "type": "textarea",
+    "q": "Who is the Legacy Course for?",
+    "help": "One or two sentences, in your words. For example: agents in their first five years who want a steady system for leads."
+   },
+   {
+    "id": "leg_result",
+    "type": "textarea",
+    "q": "What's the biggest result students get from it?"
+   },
+   {
+    "id": "leg_problems",
+    "type": "textarea",
+    "q": "What are the three biggest struggles of the agents you help?"
+   },
+   {
+    "id": "leg_outline",
+    "type": "confirm",
+    "q": "What's inside",
+    "proposed": "List the 5 phases on the page, using the titles from the course in GHL"
+   },
+   {
+    "id": "leg_bio",
+    "type": "textarea",
+    "q": "Your story in a few lines: experience, results, why you teach this",
+    "help": "Or tell us where to find a bio we can use."
+   },
+   {
+    "id": "leg_proof",
+    "type": "textarea",
+    "q": "Testimonials or student results we can use",
+    "help": "Paste them here, or tell us where to find them."
+   },
+   {
+    "id": "leg_price",
+    "type": "text",
+    "q": "Price, and is it one payment, a plan, or a subscription?"
+   },
+   {
+    "id": "leg_extras",
+    "type": "choice",
+    "q": "Should the Legacy Tool Kit or the Agency Accelerator Course appear on the page?",
+    "options": [
+     "Legacy only",
+     "Add the Tool Kit as a bonus",
+     "Add the Tool Kit as an upgrade",
+     "Add Agency Accelerator"
+    ],
+    "multi": true
+   },
+   {
+    "id": "leg_guarantee",
+    "type": "choice",
+    "q": "Do you offer a guarantee?",
+    "options": [
+     "No guarantee",
+     "Money back within 14 days",
+     "Money back within 30 days"
+    ],
+    "other": true
+   },
+   {
+    "id": "leg_faq",
+    "type": "textarea",
+    "q": "What do agents usually ask before they buy?",
+    "help": "We'll turn these into the FAQ."
+   }
+  ]
+ },
+ {
+  "id": "software_page",
+  "name": "Business Software page",
+  "status": "todo",
+  "purpose": "The page the “Business Software” tab will open. It introduces the software to high-end family businesses and ends with the request-access form. Each block below is one section of the page.",
+  "stepsTitle": "The page, section by section",
+  "steps": [
+   {
+    "where": "Section 1 · Hero",
+    "title": "What the software is, in one line",
+    "text": "With a Request Access button."
+   },
+   {
+    "where": "Section 2 · Who it's for",
+    "title": "High-end family businesses",
+    "text": "Speaks directly to owners and families running significant businesses."
+   },
+   {
+    "where": "Section 3 · The problem",
+    "title": "What those families deal with today without it",
+    "text": ""
+   },
+   {
+    "where": "Section 4 · What makes it different",
+    "title": "Why it's not like anything else on the market",
+    "text": ""
+   },
+   {
+    "where": "Section 5 · The software",
+    "title": "Each product, with a short description",
+    "text": ""
+   },
+   {
+    "where": "Section 6 · Privacy and trust",
+    "title": "How family information is protected",
+    "text": "Matters most to this audience."
+   },
+   {
+    "where": "Section 7 · Request access",
+    "title": "The request form",
+    "text": "",
+    "flag": [
+     "built",
+     "Already built and connected to GHL."
+    ]
+   }
+  ],
+  "qs": [
+   {
+    "id": "sw_type",
+    "type": "choice",
+    "q": "What best describes the software you're creating?",
+    "help": "Pick all that apply.",
+    "options": [
+     "Business operations",
+     "Finance and wealth tracking",
+     "Family office tools",
+     "CRM and automation",
+     "AI assistants"
+    ],
+    "multi": true,
+    "other": true,
+    "otherLabel": "Something else? Describe it"
+   },
+   {
+    "id": "sw_name",
+    "type": "textarea",
+    "q": "What is each product called?",
+    "help": "If there's more than one, list each with one line about what it does."
+   },
+   {
+    "id": "sw_diff",
+    "type": "textarea",
+    "q": "What makes it different from what's already on the market?"
+   },
+   {
+    "id": "sw_family",
+    "type": "textarea",
+    "q": "How does it help high-end family businesses specifically?"
+   },
+   {
+    "id": "sw_problem",
+    "type": "textarea",
+    "q": "What problem do those families face today without it?"
+   },
+   {
+    "id": "sw_trust",
+    "type": "textarea",
+    "q": "Privacy and security: what should families know?"
+   },
+   {
+    "id": "sw_access",
+    "type": "choice",
+    "q": "How exclusive is access?",
+    "options": [
+     "Invite only",
+     "Waitlist",
+     "Open to anyone who requests"
+    ]
+   },
+   {
+    "id": "sw_extra",
+    "type": "textarea",
+    "q": "Anything else the request form should ask?",
+    "help": "For example: family size, industry, current tools."
+   }
+  ]
+ }
 ];
 
 const ALL = [...TABS, ...SIDE];
@@ -740,9 +1653,9 @@ function qHTML(q){
 const val = id => { const a = answers[id] || {}; const c = Array.isArray(a.choice) ? a.choice.join(", ") : (a.choice || ""); return [c, (a.text || "").trim()].filter(Boolean).join(" — "); };
 function tkPrompt(){
   const v = (id, fb) => val(id) || fb;
-  return `Create a one-page landing page for TK Incorporated.
+  return `Create a one-page landing page for KFTK, Inc..
 
-About the business: ${v("tk_what","[what TK Incorporated does]")}
+About the business: ${v("tk_what","[what KFTK, Inc. does]")}
 Who it's for: ${v("tk_who","[who it serves]")}
 Main action for visitors: ${v("tk_action","[book a call / send an enquiry]")}
 Main button links to: ${v("tk_link","[booking or enquiry link]")}
@@ -759,6 +1672,10 @@ Sections, top to bottom:
 Style: premium, clean and trustworthy. Deep navy and warm gold. Mobile-first.
 Copy: short, warm and professional. No jargon.`;
 }
+function briefHTML(t){
+  if (!t.outcome && !t.suggest) return "";
+  return `<div class="brief">${t.outcome ? `<div class="brief-box"><small>The outcome</small><p>${esc(t.outcome)}</p></div>` : ""}${t.expect ? `<div class="brief-box"><small>What to expect</small><ul>${t.expect.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}${t.suggest ? `<div class="brief-box suggest"><small>Suggested by glez</small><p>${esc(t.suggest)}</p></div>` : ""}</div>`;
+}
 function infoHTML(t){
   if (t.info) {
     return `<div class="info"><h3>${esc(t.info.title)}</h3><p class="info-lede">${esc(t.info.lede)}</p>
@@ -766,7 +1683,7 @@ function infoHTML(t){
       <div class="prompt"><pre id="prompt-text">${esc(t.info.prompt)}</pre><button class="btn" data-copy="prompt-text">Copy prompt</button></div></div>`;
   }
   if (t.diy) {
-    return `<div class="info"><h3>Build your TK Incorporated page yourself</h3>
+    return `<div class="info"><h3>Build your KFTK, Inc. page yourself</h3>
       <p class="info-lede">About an hour, no designer needed. Your answers above fill in the prompt below as you type.</p>
       <ol>
         <li><b>Answer the questions above.</b> They become the brief for your page.</li>
@@ -793,6 +1710,7 @@ function show(id, scroll){
       <span class="status"><i class="dot ${st.cls}"></i>${st.label}</span>
     </div>
     <p class="purpose">${esc(t.purpose)}</p>
+    ${briefHTML(t)}
     <div class="sec-title"><h3>${esc(t.stepsTitle || "What happens when someone taps it")}</h3><button class="link-btn" id="replay">Replay</button></div>
     <div class="sim">${t.steps.map((s, i) => `
       <div class="step">
@@ -885,7 +1803,7 @@ document.getElementById("copy").onclick = async () => {
 };
 
 updateProgress();
-show("strategy", false);
+show("overview", false);
 </script>
 
 </body>

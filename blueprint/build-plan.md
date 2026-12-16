@@ -3,7 +3,7 @@ tags:
   - project
   - blueprint
 status: draft
-updated: 2026-11-07
+updated: 2026-12-16
 ---
 
 > **Note 2026-11-17:** the linktree is now GHL-based. Hosting in section 5 (Vercel) is superseded; see `PROJECT-NOTES.md` for the current status.
@@ -20,47 +20,57 @@ Build notes and history: TSL Linktree
 
 ## 1. What the linktree is for
 
-One address JC can put in every bio, email signature and QR code. Each tab sends a visitor to **one clear next step**: book, buy, learn, or get in touch.
+The one page every client goes to. One address for every bio, email signature and QR code. Each card has one job and sends the visitor to **one clear next step**: book, learn, read, request, enroll, serve or ask.
 
-**Address:** `links.thescalableleader.net` (planned; see section 5)
+**Address:** `linktree.thescalableleader.net` (live since 2026-12-16; it replaced the planned `links.` address, and every older address forwards to it)
+
+**Outcome:** a visitor becomes a booked call, an enrolled client, a reader or a lead, with no dead ends. Every page has a **Main Menu** link back to the linktree, and every link carries a source label so GHL shows which card sent each lead.
+
+**Recommended path:** Linktree, Strategy Call, one recommended program, client portal. The Strategy Call is the front door for anyone unsure; the other cards serve people who already know what they want.
 
 ## 2. How it fits together
 
 ```mermaid
 flowchart TD
-    V([Visitor from bio / QR / email]) --> L[TSL Linktree<br/>links.thescalableleader.net]
+    V([Visitor from bio / QR / email]) --> L[TSL Linktree<br/>linktree.thescalableleader.net]
 
     L --> T1[Book a Strategy Call]
     L --> T2[Business & Wealth Consulting]
-    L --> T3[Real Estate Agent Course]
-    L --> T4[Books & Journals]
-    L --> T5[Business Software]
-    L --> T6[TK Incorporated]
+    L --> T3[Books & Journals]
+    L --> T4[Business Software]
+    L --> T5[Courses & Programs]
+    L --> T6[KFTK, Inc.]
     L --> T7[Contact Us]
 
-    T1 --> SC[Strategy Call page<br/>paid, who it's for] --> C1[Paid GHL calendar<br/>payment at booking]
-    T2 --> W1[www.thescalableleader.net]
-    T3 --> LP[Legacy Course landing page<br/>TO BUILD]
-    LP --> PAY[JC's payment site<br/>external]
-    PAY --> GHL[Legacy Course<br/>GHL · Banks Team Advisors LA]
-    T4 --> J[theleadersjournal.vercel.app]
-    T5 --> F[Request Access form] --> WH[GHL webhook → workflow]
-    T6 --> C2[TK Incorporated booking]
-    T7 --> CP[grow.thescalableleader.net/contactpage]
+    T1 --> SC[Strategy Call page] --> CAL[JC's GHL calendar<br/>paid at booking]
+    T2 --> W1[thescalableleader.net] --> CAL
+    CAL --> CALL[Call with JC] --> REC[One recommended program]
+    T3 --> J[journals.thescalableleader.net] --> LULU[Lulu]
+    T4 --> F[Request Access form] --> GHL1[GHL contact, tagged]
+    T5 --> CP[resources.thescalableleader.net/courses]
+    CP --> P1[RVPT] & P2[Copyrighted Leadership] & P3[Wealth Matrix]
+    CP --> B1[Mini-Bundle] & B2[Complete Package]
+    CP --> RE[Legacy Real Estate Coaching]
+    P1 & P2 & P3 & B1 & B2 & RE --> EN[Enroll page] --> PORTAL[Client portal]
+    REC --> CP
+    T6 --> K[KFTK page, to build]
+    T7 --> CT[Contact page]
 ```
 
-## 3. The tabs
+## 3. The cards, in live order
 
-| # | Tab | Purpose | Goes to | Status | To finish |
+| # | Card | Purpose | Goes to | Status | To finish |
 |---|---|---|---|---|---|
-| 1 | **Book a Strategy Call** (featured) | Private 1-hour paid session ($350), so only serious prospects book | `strategy-call.html` → GHL calendar **TSL Consulting Call** (same as thescalableleader.net/book-consulting.html) | 🔵 Page built; calendar works | JC to approve copy; build the booking workflow in GHL (section 4a) |
-| 2 | Business & Wealth Consulting | JC's coaching and consulting offer | `www.thescalableleader.net` | 🟢 Live, confirmed by JC | None. On the site: **Book a call (paid)** or **Apply** (saved and tagged in GHL, plus an acknowledgment email). Both already automated by JC |
-| 3 | Real Estate Agent Course | Sell the Legacy Course | Currently the 5 Shifts ebook page (wrong) → **Legacy Course marketing page** with Enroll button | 🟠 Mislinked | Legacy page (section 4b); JC picks the access setup |
-| 4 | Books & Journals | Books and journals, bought on Lulu | `theleadersjournal.vercel.app` | 🟢 Live, confirmed | Add the finished RVPT; feature the Journal + RVPT at the top of that site; find where its code lives |
-| 5 | Business Software | Introduce the software to high-end family businesses; collect access requests | Business Software page (section 4c) with the Request Access form → GHL | 🟡 Form built | JC answers the page questions; which sub-account gets the leads |
-| 6 | TK Incorporated | Booking for TK Incorporated | **JC's own landing page — JC builds it**, we only link the tab | ⚪ Waiting on JC | JC uses the DIY kit in the blueprint file, then sends the page link |
+| 1 | **Book a Strategy Call** (featured) | Private one-hour paid session ($350), so only serious prospects book | `/strategy-call` on the linktree address, then the GHL calendar **TSL Consulting Call** | 🔵 Page built, calendar works | JC approves copy; confirmation and reminders (day before and 2 hours before) |
+| 2 | Business & Wealth Consulting | Learn how JC coaches, then book JC's calendar | `thescalableleader.net` | 🟢 Live | Proposed: "Book with JC" as the main button on the same calendar as the Strategy Call; application stays as a quiet second option |
+| 3 | Books & Journals | Books and journals, bought on Lulu | `journals.thescalableleader.net` | 🟢 Live | JC's lanes: Regal book, journals, RVPT curriculum |
+| 4 | Business Software | Introduce the software; collect access requests | `app.thescalableleader.net/intake` | 🟡 Form built | Which GHL account receives requests; reply time |
+| 5 | **Courses & Programs** (was Real Estate Agent Course) | Compare the three programs, the bundles and the real estate course; enroll | `resources.thescalableleader.net/courses` | 🟢 Live (2026-12-16) | Full test enrollment; price decision; sign-up box; free vs paid Legacy question |
+| 6 | KFTK, Inc. | Ministry: speaking, curriculum, the book Regal | Contact page for now | ⚪ Waiting on JC | A dedicated page, who builds it |
 | 7 | Contact Us | General enquiries | `grow.thescalableleader.net/contactpage` | 🟢 Live | None |
-| — | Social row | YouTube, Instagram, email | Banks Team channels, `support@` | 🟢 Live | Confirm these are the channels JC wants under TSL |
+| — | Social row | YouTube, Instagram, email | Banks Team channels, `support@` | 🟢 Live | Confirm the channels |
+
+Wealth Matrix has its own page (`/wealth-matrix` on the resources address), reached from the Courses page rather than from its own card.
 
 ## 4. Real Estate Agent Course → Legacy Course
 
