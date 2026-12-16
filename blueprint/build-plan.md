@@ -65,14 +65,14 @@ flowchart TD
 | 2 | Business & Wealth Consulting | Learn how JC coaches, then book JC's calendar | `thescalableleader.net` | 🟢 Live | Proposed: "Book with JC" as the main button on the same calendar as the Strategy Call; application stays as a quiet second option |
 | 3 | Books & Journals | Books and journals, bought on Lulu | `journals.thescalableleader.net` | 🟢 Live | JC's lanes: Regal book, journals, RVPT curriculum |
 | 4 | Business Software | Introduce the software; collect access requests | `app.thescalableleader.net/intake` | 🟡 Form built | Which GHL account receives requests; reply time |
-| 5 | **Courses & Programs** (was Real Estate Agent Course) | Compare the three programs, the bundles and the real estate course; enroll | `resources.thescalableleader.net/courses` | 🟢 Live (2026-12-16) | Full test enrollment; price decision; sign-up box; free vs paid Legacy question |
+| 5 | **Courses & Programs** | Compare the three programs, the bundles and the real estate course; enroll | `resources.thescalableleader.net/courses` | 🟢 Live (2026-12-16) | Full test enrollment; price decision; sign-up box; free vs paid Legacy question |
 | 6 | KFTK, Inc. | Ministry: speaking, curriculum, the book Regal | Contact page for now | ⚪ Waiting on JC | A dedicated page, who builds it |
 | 7 | Contact Us | General enquiries | `grow.thescalableleader.net/contactpage` | 🟢 Live | None |
 | — | Social row | YouTube, Instagram, email | Banks Team channels, `support@` | 🟢 Live | Confirm the channels |
 
 Wealth Matrix has its own page (`/wealth-matrix` on the resources address), reached from the Courses page rather than from its own card.
 
-## 4. Real Estate Agent Course → Legacy Course
+## 4. Legacy Real Estate Coaching (a section of Courses & Programs)
 
 **What we know**
 - The course is **Legacy Course** in GHL, sub-account **The Banks Team Advisors LA**. It has 6 members and 5 modules, and starts with *Phase 1: Building Your System (Marketing & Operations)*.
@@ -192,7 +192,7 @@ Not built by glez. The blueprint file gives JC a 4-step kit and an AI page-build
 
 Source: `Projects/TSL/Linktree Blueprint for JC/TSL-Linktree-answers-from-JC.txt`. These override sections 3–7 where they differ.
 
-**Tab order (JC):** Book a Strategy Call (featured, top) · Business & Wealth · Books & Journals · Business Software · RE Agent Course · KFTK Inc · Contact Us. ✅ Applied (commit 022f61a, not pushed)
+**Tab order (JC):** Book a Strategy Call (featured, top) · Business & Wealth · Books & Journals · Business Software · Courses & Programs · KFTK Inc · Contact Us. ✅ Applied (commit 022f61a, not pushed)
 
 | Area | Decision | Status |
 |---|---|---|
@@ -201,7 +201,7 @@ Source: `Projects/TSL/Linktree Blueprint for JC/TSL-Linktree-answers-from-JC.txt
 | Strategy Call | Booking question: focus area — leadership, organization or wealth development | ✅ Page copy. Field still to add to the GHL booking form |
 | Consulting | Subtitle → "Consulting and coaching"; tag linktree leads in GHL | ✅ Subtitle. Tag still to set up |
 | Headline | "Build wealth. Grow your business. Create lasting impact." approved | ✅ Searched 2026-11-07: no exact match online |
-| RE Agent Course | Buyers go to JC's GHL funnel `sites.leadconnectorhq.com/preview/zDHvksHY8ljitDR7mtf5`; sub-account **Banks Team Advisors TX** (legacycoachingco.com) | ✅ Tab points there for now. Final: the new Legacy funnel we build |
+| Courses & Programs (Legacy real estate) | Buyers go to JC's GHL funnel `sites.leadconnectorhq.com/preview/zDHvksHY8ljitDR7mtf5`; sub-account **Banks Team Advisors TX** (legacycoachingco.com) | ✅ Tab points there for now. Final: the new Legacy funnel we build |
 | Legacy page | $197 one-time · Tool Kit as a bonus · money-back guarantee (14 days in small print) · 5 phases from GHL | Content R&D: course in GHL, TBTA-TX email + SMS campaigns, JC's 2 Google Docs, testimonial on his funnel |
 | Books & Journals | New **subdomain** with lanes: Regal book · journals (org, leaders, wealth — coming soon) · RVPT curriculum | R&D. Top-of-page and RVPT buying: not answered |
 | Business Software | Visitors start at `app.thescalableleader.net/intake` (the app's own Request Access page); demo at `/demo`, audit at `/audit`. Glez follows up. AI assistants = v2, separate tier | ✅ Tab points to /intake. Our `request-access.html` is now unused |
