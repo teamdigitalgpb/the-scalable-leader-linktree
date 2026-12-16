@@ -77,6 +77,9 @@ html,body{background-color:#0A1420;overflow-x:hidden}
 #tsl-res .r-slot{max-width:520px;margin:18px auto 0;padding:36px 20px;border:1px dashed var(--hair);border-radius:14px;color:var(--muted);font-size:14px}
 #tsl-res .r-alt{text-align:center;margin-top:30px;font-size:14px;color:var(--muted)}
 #tsl-res .r-alt a{color:var(--gold-soft);text-decoration:underline;text-underline-offset:3px}
+#tsl-res .r-back{text-align:center;margin-top:34px}
+#tsl-res .r-back a{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft);border:1px solid var(--hair);border-radius:99px;padding:13px 26px;transition:border-color .3s,background .3s}
+#tsl-res .r-back a:hover{border-color:var(--gold);background:rgba(199,154,59,.08)}
 /* programs: kicker, title, text, list and button line up across the three cards */
 #tsl-res .r-programs{grid-template-rows:auto auto auto 1fr auto;row-gap:0}
 #tsl-res .r-programs>.r-card{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;padding:30px 22px 24px;text-align:left}
@@ -218,7 +221,8 @@ def element(slug, page, preview):
 </header>
 <main>
 {page['body']()}</main>
-{signup(preview)}<p class="r-alt">Already a member? <a href="{PORTAL}">Sign in to your courses</a></p>
+{signup(preview)}<p class="r-back"><a href="{HOME + UTM + 'back'}">&larr; Back to Main Menu</a></p>
+<p class="r-alt">Already a member? <a href="{PORTAL}">Sign in to your courses</a></p>
 <footer class="r-fine">Information provided is educational in nature and is not legal or financial advice.<br>&copy; 2026 The Scalable Leader&trade;</footer>
 </div>
 </div>
