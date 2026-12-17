@@ -206,7 +206,7 @@ body{
       <p class="eyebrow">The Scalable Leader · Linktree</p>
       <h1>Linktree <em>Blueprint</em></h1>
       <p class="intro">
-        JC, this is a working model of your linktree. <b>Start with <b>The plan</b> under the phone, then <b>tap any card on the phone</b></b> to see what a visitor goes through when they tap it. Then answer the questions beside it. Where we've already filled something in, just tap <b>Approve</b> or <b>Change it</b>.
+        JC, this is our proposed plan for your linktree, as a working model. Your answers refine it and change it. <b>Start with <b>The plan</b> under the phone, then <b>tap any card on the phone</b></b> to see what a visitor goes through when they tap it. Then answer the questions beside it. Where we've already filled something in, just tap <b>Approve</b> or <b>Change it</b>.
         JC's answers from 6 November 2026 are filled in. Private details are left out of this copy. Changes you type save on this computer only; press <b>Download answers</b> and send the file to glez.
       </p>
     </div>
@@ -248,6 +248,8 @@ body{
       <p class="hint">Tap a tab to run its simulation</p>
       <div class="side-btns">
         <button class="p-general" data-side="overview">The plan: outcomes and expectations</button>
+        <button class="p-general" data-side="progress">How the builds are going</button>
+        <button class="p-general" data-side="ecosystem">How your business works together</button>
         <button class="p-general" data-side="general">General questions</button>
         <p class="side-label">LANDING PAGE BLUEPRINTS</p>
         <button class="p-general" data-side="legacy_page">Legacy Course page</button>
@@ -571,6 +573,15 @@ const TABS = [
     "where": "Lulu",
     "title": "They pick a book and buy it on Lulu",
     "text": ""
+   },
+   {
+    "where": "Note",
+    "title": "The RVPT book is not on this site",
+    "text": "It is reached only by RVPT and bundle buyers, through the client portal. See the Courses & Programs card.",
+    "flag": [
+     "todo",
+     "Pending JC's answer on where buyers receive it."
+    ]
    }
   ],
   "qs": [
@@ -765,6 +776,15 @@ const TABS = [
     ]
    },
    {
+    "where": "Client portal · RVPT book",
+    "title": "Buyers of RVPT or a bundle with RVPT unlock the RVPT book",
+    "text": "The book is for buyers only: RVPT Leadership Coaching, the Mini-Bundle or the Complete Package.",
+    "flag": [
+     "todo",
+     "Planned. The gate and the delivery method are in the questions below."
+    ]
+   },
+   {
     "where": "Client portal",
     "title": "They sign in to their courses",
     "text": "“Already a member? Sign in to your courses” sits at the foot of every page."
@@ -849,6 +869,70 @@ const TABS = [
     "type": "confirm",
     "q": "Wealth Matrix",
     "proposed": "Keep Wealth Matrix on its own page, reached from the Courses page, instead of giving it a separate card on the linktree."
+   },
+   {
+    "id": "rv_gate",
+    "type": "confirm",
+    "q": "Who can get the RVPT book?",
+    "proposed": "Only people who bought RVPT Leadership Coaching, the Mini-Bundle or the Complete Package. Everyone else sees the program, not the book."
+   },
+   {
+    "id": "rv_how",
+    "type": "cards",
+    "q": "How should buyers receive the RVPT book?",
+    "help": "Your November answer asked for an RVPT lane on the journals site. Because the book is for buyers only, we suggest it lives behind the portal login instead of on a public site.",
+    "options": [
+     {
+      "v": "A members page in the client portal",
+      "d": "Buyers sign in and find the book, with the Lulu ordering links, in one place. Nothing public. Access is switched on automatically when they enroll.",
+      "rec": true
+     },
+     {
+      "v": "A private link in the welcome email",
+      "d": "Simple to set up. Anyone who gets the link can pass it on."
+     },
+     {
+      "v": "A discount code for the Lulu store",
+      "d": "Lulu stays public, but only buyers receive the code. The book itself is still visible to everyone."
+     }
+    ],
+    "other": true,
+    "otherLabel": "Something else? Describe it"
+   },
+   {
+    "id": "rv_public",
+    "type": "cards",
+    "q": "What should happen to the public RVPT book page (rvpt.pages.dev)?",
+    "help": "Today it is public and has four buy buttons for Lulu. It is not linked from the linktree or the Courses page.",
+    "options": [
+     {
+      "v": "Move it behind the portal, for buyers only",
+      "d": "The page becomes the members page. Visitors without a purchase cannot reach it.",
+      "rec": true
+     },
+     {
+      "v": "Keep a public preview, lock the buy buttons",
+      "d": "Anyone can see what the book is. Only buyers see how to order."
+     },
+     {
+      "v": "Retire it",
+      "d": "Take it down. The book appears only after purchase."
+     }
+    ],
+    "other": true,
+    "otherLabel": "Something else? Describe it"
+   },
+   {
+    "id": "rv_name",
+    "type": "choice",
+    "q": "Which is the book's official name?",
+    "help": "The public page says “Real Valuable Practical Training”. The Lulu listings say “Real Value Practical Training”.",
+    "options": [
+     "Real Valuable Practical Training",
+     "Real Value Practical Training"
+    ],
+    "other": true,
+    "otherLabel": "Another name? Write it here"
    }
   ],
   "outcome": "A visitor compares the programs, finds the right one or the right bundle, and enrolls without asking JC a question first.",
@@ -857,7 +941,8 @@ const TABS = [
    "Bundles directly below, each tile under the program it contains.",
    "Real estate kept in its own section, because it speaks to a different audience.",
    "A Main Menu link on every page, so no one gets stuck.",
-   "A source label on every button, so GHL shows which program and which card produced each enrollment."
+   "A source label on every button, so GHL shows which program and which card produced each enrollment.",
+   "The RVPT book is reached only by people who bought RVPT Leadership Coaching or a bundle that includes it."
   ],
   "suggest": "Let the visitor see each program before the bundles. People trust a bundle once they understand its parts. Keep prices off the pages until JC decides, because programs at this level usually sell best on a call. The Strategy Call card then feeds this page: the call recommends one program, and this page closes it."
  },
@@ -1094,7 +1179,8 @@ const SIDE = [
    "Live today: the linktree, the Courses & Programs page and the Wealth Matrix page.",
    "Live and unchanged: Strategy Call, the main website, the journals site, the software request form and Contact.",
    "Next: the sign-up box, the KFTK page, a full test enrollment, follow-up emails and reminders.",
-   "Every older address still works and forwards to the new one."
+   "Every older address still works and forwards to the new one.",
+   "This is our proposed plan. Your answers refine it and change it."
   ],
   "suggest": "Treat the linktree as the front desk and the Strategy Call as the front door. Anyone unsure which card to pick is pointed to the Strategy Call. Every other card serves someone who already knows what they want. After each call, JC recommends one program, and its enroll page closes the sale. The path is clean: Linktree, Strategy Call, Program, Client portal.",
   "qs": [
@@ -1141,6 +1227,294 @@ const SIDE = [
    ],
    "prompt": "<a href=\"https://linktree.thescalableleader.net/?utm_source=main-menu&amp;utm_campaign=SITE\" aria-label=\"Back to Main Menu\" style=\"position:fixed;top:14px;left:14px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid rgba(199,154,59,.55);background:rgba(10,20,32,.86);color:#E4C97F;font:600 11px/1 Inter,system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.35)\">&larr; Main Menu</a>"
   }
+ },
+ {
+  "id": "progress",
+  "name": "How the builds are going",
+  "status": "built",
+  "purpose": "A plain overview of every build, as of 18 December 2026. Green means working today. Blue means built and being finished. Grey means we are waiting on a decision or have not started.",
+  "stepsTitle": "Build by build",
+  "steps": [
+   {
+    "where": "Linktree",
+    "title": "The linktree itself",
+    "text": "Moved to linktree.thescalableleader.net on 16 December. Every older address forwards to it.",
+    "flag": [
+     "live",
+     "Working."
+    ]
+   },
+   {
+    "where": "Linktree · card 5",
+    "title": "Courses & Programs card",
+    "text": "Replaced the old real estate card. It opens the Courses page.",
+    "flag": [
+     "live",
+     "Working."
+    ]
+   },
+   {
+    "where": "Pages",
+    "title": "Courses & Programs page",
+    "text": "Three programs side by side, the two bundles, and Legacy Real Estate Coaching.",
+    "flag": [
+     "live",
+     "Working. A full test purchase is still to do."
+    ]
+   },
+   {
+    "where": "Pages",
+    "title": "Wealth Matrix page",
+    "text": "Its own page, reached from the Courses page.",
+    "flag": [
+     "live",
+     "Working."
+    ]
+   },
+   {
+    "where": "Pages",
+    "title": "Book a Strategy Call page",
+    "text": "The paid one-hour session and its booking calendar.",
+    "flag": [
+     "live",
+     "Working. Reminders are partly built."
+    ]
+   },
+   {
+    "where": "Navigation",
+    "title": "“Back to Main Menu” on every page we build",
+    "text": "Courses, Wealth Matrix and Strategy Call.",
+    "flag": [
+     "built",
+     "Built. Being added to the live pages now."
+    ]
+   },
+   {
+    "where": "Navigation",
+    "title": "“Main Menu” button on your own sites",
+    "text": "Main website, journals site and software page. One small button each.",
+    "flag": [
+     "todo",
+     "Waiting on your OK. See The plan."
+    ]
+   },
+   {
+    "where": "Card · Consulting",
+    "title": "Business & Wealth Consulting",
+    "text": "Opens your main website. Proposal: “Book with JC” on the same calendar as the Strategy Call.",
+    "flag": [
+     "todo",
+     "Waiting on your answers."
+    ]
+   },
+   {
+    "where": "Card · Books & Journals",
+    "title": "Books & Journals",
+    "text": "Opens your journals site. Lanes for the Regal book and the journals are the next piece.",
+    "flag": [
+     "todo",
+     "Waiting on your answers."
+    ]
+   },
+   {
+    "where": "Card · Software",
+    "title": "Business Software",
+    "text": "The request-access form works and saves requests into GHL.",
+    "flag": [
+     "built",
+     "Built. Waiting on your reply time."
+    ]
+   },
+   {
+    "where": "Card · KFTK",
+    "title": "KFTK, Inc. page",
+    "text": "The card opens the general contact page for now.",
+    "flag": [
+     "todo",
+     "Not built. Waiting on your decision."
+    ]
+   },
+   {
+    "where": "Card · Contact",
+    "title": "Contact Us",
+    "text": "Email, phone and contact form.",
+    "flag": [
+     "live",
+     "Working."
+    ]
+   },
+   {
+    "where": "Lead capture",
+    "title": "Sign-up box on the course pages",
+    "text": "Name and email into GHL, for visitors not ready to enroll.",
+    "flag": [
+     "todo",
+     "Not built. Needs your OK."
+    ]
+   },
+   {
+    "where": "Clients",
+    "title": "RVPT book for buyers only",
+    "text": "Reached only by RVPT and bundle buyers, through the client portal.",
+    "flag": [
+     "todo",
+     "Waiting on your answers."
+    ]
+   },
+   {
+    "where": "Follow-up",
+    "title": "Confirmation and reminder messages",
+    "text": "After a booking and after an enrollment.",
+    "flag": [
+     "todo",
+     "Partly built."
+    ]
+   }
+  ],
+  "outcome": "You can see at a glance what works, what is being finished and what waits on you.",
+  "expect": [
+   "Six items are working today, and two more are built and being switched on.",
+   "Most of what remains is waiting on your answers in this blueprint.",
+   "We update this view as each item changes, so it always shows today's state."
+  ],
+  "qs": [
+   {
+    "id": "pg_priority",
+    "type": "textarea",
+    "q": "Which waiting item matters most to you this month?",
+    "help": "We will build that one first."
+   },
+   {
+    "id": "pg_pace",
+    "type": "choice",
+    "q": "How often would you like an update?",
+    "options": [
+     "Weekly",
+     "Every two weeks",
+     "Only when something goes live"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ecosystem",
+  "name": "How your business works together",
+  "status": "built",
+  "purpose": "This is the plan: how every piece of your business connects, from the first tap on your link to a client who keeps learning. It is a proposal. Your answers refine it and change it.",
+  "stepsTitle": "From first tap to long-term client",
+  "steps": [
+   {
+    "where": "1 · Be found",
+    "title": "Your link is everywhere",
+    "text": "Bio, email signature, QR code, social posts and messages all point to one address: linktree.thescalableleader.net."
+   },
+   {
+    "where": "2 · Choose",
+    "title": "The linktree sends each visitor to the right door",
+    "text": "Seven cards: book, consulting, books and journals, software, courses, ministry, contact. Each card has one purpose."
+   },
+   {
+    "where": "3 · Talk to JC",
+    "title": "The Strategy Call and the website lead to one calendar",
+    "text": "One schedule, one price, one set of reminders. The call decides which program fits.",
+    "flag": [
+     "live",
+     "Calendar and booking page work. Reminders are partly built."
+    ]
+   },
+   {
+    "where": "4 · Enroll",
+    "title": "Courses & Programs closes the sale",
+    "text": "Three programs, two bundles and the real estate course, each with its own enroll page.",
+    "flag": [
+     "live",
+     "Pages live. A full test purchase is still to do."
+    ]
+   },
+   {
+    "where": "5 · Learn",
+    "title": "Clients sign in to the portal",
+    "text": "Courses, and the RVPT book for those who bought RVPT or a bundle that includes it.",
+    "flag": [
+     "todo",
+     "The members area for the RVPT book is planned."
+    ]
+   },
+   {
+    "where": "6 · Grow with you",
+    "title": "Journals, software and ministry extend the relationship",
+    "text": "Journals for daily practice, the software for high-end family businesses, KFTK for ministry work and speaking.",
+    "flag": [
+     "todo",
+     "KFTK page is not built yet."
+    ]
+   },
+   {
+    "where": "7 · Run it all",
+    "title": "GHL records every step",
+    "text": "Each contact carries the card that sent them, what they booked and what they bought, so follow-up is accurate and nothing is guesswork.",
+    "flag": [
+     "live",
+     "Source labels work on the linktree and the Courses pages."
+    ]
+   }
+  ],
+  "outcome": "Every visitor has an obvious next step, and every client has an obvious next program. Nothing depends on JC remembering to follow up.",
+  "expect": [
+   "Fewer dead ends: every page leads somewhere, and every page can return to the linktree.",
+   "A clean story for JC's team: who came from where, who booked, who enrolled.",
+   "Clients who start with one program are shown the next one, instead of being left to find it.",
+   "The plan grows by adding a card or a page, not by rebuilding."
+  ],
+  "suggest": "Think of three layers. The linktree is the front desk. The Strategy Call and the courses are the front door and the product. The portal is where clients live after they buy. Build and polish in that order, and add the RVPT book, the software and KFTK as extensions once the first three run smoothly.",
+  "info": {
+   "title": "Where each piece lives",
+   "lede": "Each address and what it does.",
+   "items": [
+    "<b>linktree.thescalableleader.net.</b> The one page everyone starts from.",
+    "<b>thescalableleader.net.</b> JC's main website: the coaching story and booking.",
+    "<b>resources.thescalableleader.net.</b> Courses & Programs and Wealth Matrix.",
+    "<b>grow.thescalableleader.net.</b> The enroll pages and the contact page.",
+    "<b>portal.thescalableleader.net.</b> Where enrolled clients sign in to their courses.",
+    "<b>journals.thescalableleader.net.</b> Books and journals, ordered on Lulu.",
+    "<b>app.thescalableleader.net.</b> The business software and its request form."
+   ]
+  },
+  "qs": [
+   {
+    "id": "eco_flow",
+    "type": "confirm",
+    "q": "The main path for a new client",
+    "proposed": "Linktree, Strategy Call, one recommended program, client portal."
+   },
+   {
+    "id": "eco_order",
+    "type": "choice",
+    "q": "Which should come first for someone who is not ready to book?",
+    "options": [
+     "The paid Strategy Call (current plan)",
+     "A free resource first, such as a journal sample or a guide, then the call",
+     "Both, and the visitor chooses"
+    ]
+   },
+   {
+    "id": "eco_after",
+    "type": "textarea",
+    "q": "After someone enrolls, what should happen in their first 7 days?",
+    "help": "For example: a welcome email, an onboarding call, a first assignment."
+   },
+   {
+    "id": "eco_owner",
+    "type": "textarea",
+    "q": "Who answers each kind of message?",
+    "help": "Bookings, enrollments, access requests and ministry or speaking requests."
+   },
+   {
+    "id": "eco_missing",
+    "type": "textarea",
+    "q": "What is missing from this picture?"
+   }
+  ]
  },
  {
   "id": "general",
@@ -1731,7 +2105,7 @@ function infoHTML(t){
   if (t.info) {
     return `<div class="info"><h3>${esc(t.info.title)}</h3><p class="info-lede">${esc(t.info.lede)}</p>
       <ol>${t.info.items.map(i => `<li>${i}</li>`).join("")}</ol>
-      <div class="prompt"><pre id="prompt-text">${esc(t.info.prompt)}</pre><button class="btn" data-copy="prompt-text" data-label="${esc(t.info.btn || "Copy prompt")}">${esc(t.info.btn || "Copy prompt")}</button></div></div>`;
+      ${t.info.prompt ? `<div class="prompt"><pre id="prompt-text">${esc(t.info.prompt)}</pre><button class="btn" data-copy="prompt-text" data-label="${esc(t.info.btn || "Copy prompt")}">${esc(t.info.btn || "Copy prompt")}</button></div>` : ""}</div>`;
   }
   if (t.diy) {
     return `<div class="info"><h3>Build your KFTK, Inc. page yourself</h3>
