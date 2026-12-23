@@ -64,7 +64,7 @@ flowchart TD
 | 1 | **Book a Strategy Call** (featured) | Private one-hour paid session ($350), so only serious prospects book | `/strategy-call` on the linktree address, then the GHL calendar **TSL Consulting Call** | 🔵 Page built, calendar works | JC approves copy; confirmation and reminders (day before and 2 hours before) |
 | 2 | Business & Wealth Consulting | Learn how JC coaches, then book JC's calendar | `thescalableleader.net` | 🟢 Live | Proposed: "Book with JC" as the main button on the same calendar as the Strategy Call; application stays as a quiet second option |
 | 3 | Books & Journals | Books and journals, bought on Lulu | `journals.thescalableleader.net` | 🟢 Live | JC's lanes: Regal book, journals, RVPT curriculum |
-| 4 | Business Software | Introduce the software; collect access requests | `app.thescalableleader.net/intake` | 🟡 Form built | Which GHL account receives requests; reply time |
+| 4 | Business Software | Introduce the software; collect access requests | `app.thescalableleader.net/intake` | 🟡 Form built | Requests go into The Scalable Leader GHL account; reply time |
 | 5 | **Courses & Programs** | Compare the three programs, the bundles and the real estate course; enroll | `resources.thescalableleader.net/courses` | 🟢 Live (2026-12-16) | Full test enrollment; price decision; sign-up box; free vs paid Legacy question |
 | 6 | KFTK, Inc. | Ministry: speaking, curriculum, the book Regal | Contact page for now | ⚪ Waiting on JC | A dedicated page, who builds it |
 | 7 | Contact Us | General enquiries | `grow.thescalableleader.net/contactpage` | 🟢 Live | None |
