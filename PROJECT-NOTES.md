@@ -89,3 +89,4 @@ JC's full answers: `blueprint/JC-answers-2026-11-06.txt`. Open `blueprint/TSL-Li
 - 2026-12-24: Blueprint: removed the 'which GHL account' question (decided: The Scalable Leader sub-account); intro reads 'Answers from 6 November 2026'. JC note draft updated for new views.
 - 2026-12-24: Blueprint: removed the 'which GHL account for new buyers' (leg_state) question too; all GHL work is in The Scalable Leader sub-account. JC's earlier answer stays in the file, unused.
 - 2026-12-25: build-plan: Banks Team TX/LA noted as where the Legacy courses live only; linktree work stays in The Scalable Leader sub-account; legacycoachingco.com no longer tied to JC's resources.
+- 2026-12-25: build-plan and vault copy updated to the current plan; /linktree on the hub domain is the funnel step's own path, root serves the hub.

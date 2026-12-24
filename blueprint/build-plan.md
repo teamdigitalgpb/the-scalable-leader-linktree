@@ -99,7 +99,7 @@ Linktree tab → Legacy landing page → Enroll button → JC's payment site →
 7. FAQ
 8. Enroll button → JC's payment page
 
-**Recommended home:** inside the linktree site, at `links.thescalableleader.net/legacy`. It gets the same premium look, the same hosting, and no extra funnel.
+**Home (updated 25 Dec):** Legacy Real Estate Coaching is a section of the Courses & Programs page at `resources.thescalableleader.net/courses`, with its own Join Legacy Coaching button. This section stays as the content checklist for that section.
 
 **Needed before building**
 - [ ] Address of JC's payment page for Legacy
@@ -122,7 +122,7 @@ Build the workflow with GHL's AI workflow builder, using the prompt in the bluep
 
 ## 4b. Legacy Course page — sub-blueprint
 
-Lives at `links.thescalableleader.net/legacy`, same look as the linktree.
+Lives inside the Courses & Programs page (see above), same look as the linktree.
 
 | # | Section | Content source |
 |---|---|---|
@@ -149,7 +149,7 @@ Lives at `links.thescalableleader.net/legacy`, same look as the linktree.
 | 6 | Privacy and trust | How family data is protected |
 | 7 | Request access | Form already built; access: invite-only / waitlist / open |
 
-## 4d. TK Incorporated — JC builds it
+## 4d. KFTK, Inc. — JC builds it
 
 Not built by glez. The blueprint file gives JC a 4-step kit and an AI page-builder prompt that fills in from his answers. When his page is live he sends the link and we point the tab to it.
 
@@ -158,27 +158,28 @@ Not built by glez. The blueprint file gives JC a 4-step kit and an AI page-build
 | Piece | Where | Owner |
 |---|---|---|
 | Code | This GitHub repo | glez builds |
-| Hosting | JC's Vercel | JC |
-| Address | `links.thescalableleader.net`, CNAME in JC's GoDaddy | JC |
-| Leads and courses | GHL sub-accounts | JC |
+| Hosting | The hub and the course pages are GHL funnels in The Scalable Leader sub-account. The repo's Vercel copy only holds the source and this blueprint | glez builds |
+| Address | `linktree.thescalableleader.net` (live). Pages: `resources.thescalableleader.net`. DNS in GoDaddy | JC |
+| Leads and forms | The Scalable Leader GHL sub-account | JC |
+| Legacy courses | They live in the Banks Team Advisors TX and LA sub-accounts today | JC |
 
-**Old addresses to clean up:** the GHL copies at `grow.thescalableleader.net/linktree`, `/links-page` and `/links-6822`. Full map in the repo's `HOW-TO-USE.md`.
+**Old addresses (done):** `grow.thescalableleader.net/linktree`, `/links-page`, `/links-6822` and `/strategy-call` forward to the new address.
 
 ## 6. Build order
 
 | Phase | Work | Blocked on |
 |---|---|---|
 | **1. Fix what's live** | Strategy Call calendar link; re-point the Real Estate tab | TSL calendar link; decision on the temporary link for tab 3 |
-| **2. Hand over to JC** | Mirror to JC's GitHub, JC's Vercel, `links.` subdomain, GoDaddy NS cleanup | JC's GitHub username; GoDaddy Delegate Access |
+| **2. Hand over to JC** | Hub moved to `linktree.thescalableleader.net` in GHL ✅ done 16 Dec | Nothing |
 | **3. Legacy landing page** | Design and build `/legacy` | Items in section 4 |
-| **4. Business Software live** | Webhook into the right sub-account, workflow, test lead | Which sub-account; what the software is |
-| **5. TK Incorporated** | Real booking link | What TK Incorporated is |
-| **6. Retire old addresses** | Redirect `/linktree`, delete the `/links-6822` step | Phase 2 done |
+| **4. Business Software live** | Webhook into The Scalable Leader sub-account, workflow, test lead | What the software is |
+| **5. KFTK, Inc.** | Its own page or link | JC's answer on how it should work |
+| **6. Retire old addresses** | Old `grow` addresses forward to the new one ✅ done 16 Dec | Nothing |
 
 ## 7. Open questions
 
-1. What is **TK Incorporated**: one of JC's businesses, or a partner?
-2. What is the **Business Software**, and which GHL sub-account should its leads land in?
+1. How should **KFTK, Inc.** work: its own page, or a link to its site? (JC's answer pending.)
+2. What is the **Business Software**? (Its leads land in The Scalable Leader sub-account.)
 3. Until the Legacy page exists, should tab 3 be hidden, or temporarily point to JC's payment page?
 4. Do the social links (Banks Team channels) belong on the TSL linktree, or should TSL have its own?
 
@@ -194,7 +195,7 @@ Not built by glez. The blueprint file gives JC a 4-step kit and an AI page-build
 
 Source: `Projects/TSL/Linktree Blueprint for JC/TSL-Linktree-answers-from-JC.txt`. These override sections 3–7 where they differ.
 
-**Tab order (JC):** Book a Strategy Call (featured, top) · Business & Wealth · Books & Journals · Business Software · Courses & Programs · KFTK Inc · Contact Us. ✅ Applied (commit 022f61a, not pushed)
+**Tab order (JC):** Book a Strategy Call (featured, top) · Business & Wealth · Books & Journals · Business Software · Courses & Programs · KFTK Inc · Contact Us. ✅ Applied 
 
 | Area | Decision | Status |
 |---|---|---|
@@ -210,6 +211,6 @@ Source: `Projects/TSL/Linktree Blueprint for JC/TSL-Linktree-answers-from-JC.txt
 | Business Software page | JC gave full copy: differentiator, family-business angle, problem, privacy (RLS audited, no bank connections, QuickBooks only, private accounts) | Page not built. Exclusivity: not answered |
 | KFTK Inc | Formerly TK Incorporated. Kings For The Kingdom, ministry. Enquiry: speaking, curriculum, Regal book package. Subtitle "Faith-based opportunities" | ✅ Title + subtitle. Link TBD → placeholder still in the card |
 | Contact Us | Email, phone, contact form; support@thescalableleader.net confirmed | ✅ Subtitle. Existing contact page already has email + phone |
-| Address | `links.thescalableleader.net` approved | GoDaddy Delegate Access: not answered |
+| Address | JC approved a subdomain; we use `linktree.thescalableleader.net` (live) | Done |
 | GitHub | JC: use the account glez already has access to | Done: this repo |
 | Social icons | Banks Team YouTube + Instagram: JC left it to Glez | Our decision |
