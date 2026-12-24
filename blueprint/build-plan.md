@@ -78,7 +78,7 @@ Wealth Matrix has its own page (`/wealth-matrix` on the resources address), reac
 
 **What we know**
 - The course is **Legacy Course** in GHL, sub-account **The Banks Team Advisors LA**. It has 6 members and 5 modules, and starts with *Phase 1: Building Your System (Marketing & Operations)*.
-- The same courses also exist in **The Banks Team Advisors TX**.
+- The same courses also exist in **The Banks Team Advisors TX**. These two sub-accounts only hold where the courses live today. All linktree work (forms, leads, tags, workflows) is in **The Scalable Leader** sub-account.
 - Payments do **not** run through GHL. JC's own sites and software take payments and subscriptions, and GHL only delivers the course.
 - Related courses in LA: **LEGACY TOOL KIT** (0 members) and **Agency Accelerator Course** (0 members).
 
@@ -203,7 +203,7 @@ Source: `Projects/TSL/Linktree Blueprint for JC/TSL-Linktree-answers-from-JC.txt
 | Strategy Call | Booking question: focus area — leadership, organization or wealth development | ✅ Page copy. Field still to add to the GHL booking form |
 | Consulting | Subtitle → "Consulting and coaching"; tag linktree leads in GHL | ✅ Subtitle. Tag still to set up |
 | Headline | "Build wealth. Grow your business. Create lasting impact." approved | ✅ Searched 2026-11-07: no exact match online |
-| Courses & Programs (Legacy real estate) | Buyers go to JC's GHL funnel `sites.leadconnectorhq.com/preview/zDHvksHY8ljitDR7mtf5`; sub-account **Banks Team Advisors TX** (legacycoachingco.com) | ✅ Tab points there for now. Final: the new Legacy funnel we build |
+| Courses & Programs (Legacy real estate) | Buyers go to JC's GHL funnel `sites.leadconnectorhq.com/preview/zDHvksHY8ljitDR7mtf5`; the courses live in the Banks Team Advisors TX and LA sub-accounts | ✅ Tab points there for now. Final: the new Legacy funnel we build |
 | Legacy page | $197 one-time · Tool Kit as a bonus · money-back guarantee (14 days in small print) · 5 phases from GHL | Content R&D: course in GHL, TBTA-TX email + SMS campaigns, JC's 2 Google Docs, testimonial on his funnel |
 | Books & Journals | New **subdomain** with lanes: Regal book · journals (org, leaders, wealth — coming soon) · RVPT curriculum | R&D. Top-of-page and RVPT buying: not answered |
 | Business Software | Visitors start at `app.thescalableleader.net/intake` (the app's own Request Access page); demo at `/demo`, audit at `/audit`. Glez follows up. AI assistants = v2, separate tier | ✅ Tab points to /intake. Our `request-access.html` is now unused |
