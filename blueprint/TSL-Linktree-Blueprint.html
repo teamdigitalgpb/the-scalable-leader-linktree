@@ -150,6 +150,7 @@ body{
 .chip{font:inherit;font-size:13px;color:var(--text);background:rgba(10,20,32,.6);border:1px solid var(--line);border-radius:99px;padding:9px 14px;cursor:pointer;transition:all .25s var(--ease)}
 .chip:hover{border-color:var(--hair)}
 .chip.sel{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:600}
+.q .q-when:empty{display:none}.q .q-when{font-size:12px;color:var(--muted);margin:0 0 8px}.q .q-when b{display:inline-block;font-weight:600;font-size:10px;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(199,154,59,.5);color:var(--gold,#E4C97F);border-radius:999px;padding:2px 9px;margin-right:6px}
 .q.answered label.q-label::after{content:"  ✓";color:var(--live);font-size:13px}
 .q-other{margin-top:10px}
 .nav{display:flex;justify-content:space-between;gap:12px;margin-top:34px;padding-top:24px;border-top:1px solid var(--faint)}
@@ -207,7 +208,7 @@ body{
       <h1>Linktree <em>Blueprint</em></h1>
       <p class="intro">
         JC, this is our proposed plan for your linktree, as a working model. Your answers refine it and change it. <b>Start with <b>The plan</b> under the phone, then <b>tap any card on the phone</b></b> to see what a visitor goes through when they tap it. Then answer the questions beside it. Where we've already filled something in, just tap <b>Approve</b> or <b>Change it</b>.
-        Answers from 6 November 2026 are filled in. Private details are left out of this copy. Changes you type save on this computer only; press <b>Download answers</b> and send the file to glez.
+        The answers filled in are yours, from the last time you answered (6 November 2026). If one is no longer right, change it and it will show the date you updated it. Private details are left out of this copy. Changes you type save on this computer only; press <b>Download answers</b> and send the file to glez.
       </p>
     </div>
     <div class="progress-box">
@@ -1982,6 +1983,15 @@ const svg = d => `<svg viewBox="0 0 64 64" fill="none" stroke="#C79A3B" stroke-w
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const allQs = () => ALL.flatMap(t => t.qs);
 
+const FROM_DATE = "6 November 2026";
+const fmtDate = iso => { try { return new Date(iso).toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"}); } catch (e) { return ""; } };
+const whenHTML = q => {
+  const a = answers[q.id] || {};
+  const has = (Array.isArray(a.choice) ? a.choice.length : a.choice) || (a.text && a.text.trim());
+  if (!has) return "";
+  if (a.at) return `<b>Updated</b>${esc(fmtDate(a.at))}`;
+  return JC_ANSWERS[q.id] ? `Your answer, last given ${FROM_DATE}. Change it if it is no longer right.` : "";
+};
 const isAnswered = q => {
   const a = answers[q.id];
   if (!a) return false;
@@ -2055,6 +2065,7 @@ function qHTML(q){
   return `<div class="q${isAnswered(q) ? " answered" : ""}" id="q-${q.id}">
     <label class="q-label" for="f-${q.id}">${esc(q.q)}</label>
     ${q.help ? `<p class="q-help">${esc(q.help)}</p>` : ""}
+    <p class="q-when" id="w-${q.id}">${whenHTML(q)}</p>
     ${field}
   </div>`;
 }
@@ -2179,8 +2190,10 @@ panel.addEventListener("input", e => {
   changed(f.dataset.q);
 });
 function changed(id){
+  (answers[id] = answers[id] || {}).at = new Date().toISOString();
   save(); updateProgress();
   const q = allQs().find(x => x.id === id);
+  const w = document.getElementById("w-" + id); if (w) w.innerHTML = whenHTML(q);
   document.getElementById("q-" + id).classList.toggle("answered", isAnswered(q));
   if (currentId === "tk") { const pre = document.getElementById("prompt-text"); if (pre) pre.textContent = tkPrompt(); }
 }
@@ -2194,6 +2207,7 @@ function exportText(){
       out += `\nQ: ${q.q}\n`;
       if (q.type === "confirm") out += `Proposed: ${q.proposed}\n`;
       out += `A: ${val(q.id) || "(not answered yet)"}\n`;
+      if (val(q.id)) out += `${answers[q.id] && answers[q.id].at ? "Updated: " + fmtDate(answers[q.id].at) : (JC_ANSWERS[q.id] ? "Answered: " + FROM_DATE : "")}\n`;
     });
   });
   return out;
