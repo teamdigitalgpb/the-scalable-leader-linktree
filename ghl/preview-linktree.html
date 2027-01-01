@@ -215,6 +215,16 @@ html{background-color:#0A1420}
 #tsl-tree .tsl-cta-btn{min-width:0;width:100%}}
 @media (prefers-reduced-motion:reduce){#tsl-tree .tsl-card{animation:none;opacity:1}
 #tsl-tree,#tsl-tree *{transition:none!important}}
+#tsl-tree .tsl-submit-btn{margin-top:4px;
+  font:inherit;font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--navy);
+  background:linear-gradient(120deg,var(--gold-deep),var(--gold) 40%,var(--gold-soft));
+  border:0;border-radius:99px;
+  padding:18px 28px;cursor:pointer;
+  box-shadow:0 14px 40px rgba(199,154,59,.25);
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease);}
+#tsl-tree .tsl-submit-btn:hover{transform:translateY(-2px);box-shadow:0 18px 48px rgba(199,154,59,.35)}
+#tsl-tree .tsl-submit-btn:disabled{opacity:.6;cursor:wait;transform:none}
 /* full-bleed: break out of GHL section/row padding (after the reset so margin survives) */
 #tsl-tree{position:relative;isolation:isolate;width:100vw;left:50%;margin-left:-50vw}
 </style>

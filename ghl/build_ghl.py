@@ -18,11 +18,14 @@ CLS_RE = re.compile(r"\.(" + "|".join(sorted(map(re.escape, CLASSES), key=len, r
 # ---------- CSS ----------
 css = (REPO / "css/style.css").read_text()
 css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+# keep the gold button rules: the Strategy Call page reuses .submit-btn, which sits inside the form block dropped below
+SUBMIT_BTN = re.search(r"\.submit-btn\{.*?\.submit-btn:disabled\{[^}]*\}", css, flags=re.S).group(0)
 # drop the unused Request Access form rules (block between its header and the Strategy Call header)
 css = re.sub(r"\.access-form,\.form-success\{.*?\.form-success \.back-link\{margin:0\}", "", css, flags=re.S)
 css = re.sub(r"\s*\.access-form,\.form-success\{padding:22px\}", "", css)
 css = re.sub(r"\s*\.field-row\{grid-template-columns:1fr\}", "", css)
 css = re.sub(r"\.background-blur\{.*?\}", "", css, flags=re.S)
+css += "\n" + SUBMIT_BTN
 css = css.replace("@keyframes rise", "@keyframes tsl-rise").replace("animation:rise ", "animation:tsl-rise ")
 css = css.replace(".icon-box img", ".icon-box svg").replace(".social-icons img", ".social-icons svg")
 css = css.replace(".logo-circle img", ".logo-circle img")
