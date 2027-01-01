@@ -1,4 +1,4 @@
-"""Build the GHL paste files for resources.thescalableleader.net.
+"""Build the GHL paste files for courses.thescalableleader.net.
 
 Run:  python3 ghl/resources/build.py
 One shared head file for the funnel, one element file per page, plus local previews.
@@ -15,7 +15,7 @@ SHOW_PRICES = False
 
 LOGO = "https://the-scalable-leader-linktree.vercel.app/assets/logo.png"
 GROW = "https://grow.thescalableleader.net"
-UTM = "?utm_source=resources&utm_campaign="
+UTM = "?utm_source=courses&utm_campaign="
 HOME = "https://linktree.thescalableleader.net"
 JOURNALS = "https://journals.thescalableleader.net/" + UTM + "nav"
 PORTAL = "https://portal.thescalableleader.net"

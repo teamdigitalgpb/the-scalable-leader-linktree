@@ -19,7 +19,7 @@ This repo is **public**. Never commit webhook URLs, passwords, keys or private e
 | Business & Wealth Consulting | `www.thescalableleader.net` | Main website |
 | Books & Journals | `theleadersjournal.vercel.app` | To be replaced by a books subdomain (Regal, journals, RVPT curriculum) |
 | **Business Software** | `app.thescalableleader.net/intake` | The software's own Request Access page |
-| Courses & Programs | resources.thescalableleader.net/courses (Courses page in the GHL funnel RESOURCES TAB; real estate is its last section) | Live once the funnel pages are published |
+| Courses & Programs | courses.thescalableleader.net (Courses page in the GHL funnel RESOURCES TAB; real estate is its last section) | Live once the funnel pages are published |
 | **KFTK Inc** | Link pending | Kings For The Kingdom: faith-based opportunities |
 | Contact Us | `grow.thescalableleader.net/contactpage` | |
 

@@ -14,7 +14,7 @@ How the linktree works, what each tab is for, and what's left to build. Working 
 
 Build notes and history: TSL Linktree
 
-**JC questionnaire + tap-through simulation:** `Projects/TSL/Linktree Blueprint for JC/TSL-Linktree-Blueprint.html` (37 questions; JC downloads answers as a .txt and sends it back). Keep sections 3–7 here in sync with it.
+**JC questionnaire + tap-through simulation:** `TA-LLC/TSL/Linktree Blueprint for JC/TSL-Linktree-Blueprint.html` (37 questions; JC downloads answers as a .txt and sends it back). Keep sections 3–7 here in sync with it.
 
 ---
 
@@ -47,7 +47,7 @@ flowchart TD
     CAL --> CALL[Call with JC] --> REC[One recommended program]
     T3 --> J[journals.thescalableleader.net] --> LULU[Lulu]
     T4 --> F[Request Access form] --> GHL1[GHL contact, tagged]
-    T5 --> CP[resources.thescalableleader.net/courses]
+    T5 --> CP[courses.thescalableleader.net]
     CP --> P1[RVPT] & P2[Copyrighted Leadership] & P3[Wealth Matrix]
     CP --> B1[Mini-Bundle] & B2[Complete Package]
     CP --> RE[Legacy Real Estate Coaching]
@@ -65,7 +65,7 @@ flowchart TD
 | 2 | Business & Wealth Consulting | Learn how JC coaches, then book JC's calendar | `thescalableleader.net` | 🟢 Live | Proposed: "Book with JC" as the main button on the same calendar as the Strategy Call; application stays as a quiet second option |
 | 3 | Books & Journals | Books and journals, bought on Lulu | `journals.thescalableleader.net` | 🟢 Live | JC's lanes: Regal book, journals, RVPT curriculum |
 | 4 | Business Software | Introduce the software; collect access requests | `app.thescalableleader.net/intake` | 🟡 Form built | Requests go into The Scalable Leader GHL account; reply time |
-| 5 | **Courses & Programs** | Compare the three programs, the bundles and the real estate course; enroll | `resources.thescalableleader.net/courses` | 🟢 Live (2026-12-16) | Full test enrollment; price decision; sign-up box; free vs paid Legacy question |
+| 5 | **Courses & Programs** | Compare the three programs, the bundles and the real estate course; enroll | `courses.thescalableleader.net` | 🟢 Live (2026-12-16) | Full test enrollment; price decision; sign-up box; free vs paid Legacy question |
 | 6 | KFTK, Inc. | Ministry: speaking, curriculum, the book Regal | Contact page for now | ⚪ Waiting on JC | A dedicated page, who builds it |
 | 7 | Contact Us | General enquiries | `grow.thescalableleader.net/contactpage` | 🟢 Live | None |
 | — | Social row | YouTube, Instagram, email | Banks Team channels, `support@` | 🟢 Live | Confirm the channels |
@@ -193,7 +193,7 @@ Not built by glez. The blueprint file gives JC a 4-step kit and an AI page-build
 
 ## JC's answers — 2026-11-07
 
-Source: `Projects/TSL/Linktree Blueprint for JC/TSL-Linktree-answers-from-JC.txt`. These override sections 3–7 where they differ.
+Source: `TA-LLC/TSL/Linktree Blueprint for JC/TSL-Linktree-answers-from-JC.txt`. These override sections 3–7 where they differ.
 
 **Tab order (JC):** Book a Strategy Call (featured, top) · Business & Wealth · Books & Journals · Business Software · Courses & Programs · KFTK Inc · Contact Us. ✅ Applied 
 
